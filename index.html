@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CG-World Benchmark</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span>CG-World</span> Benchmark</a>
+    <nav>
+      <a href="#compare">对照</a>
+      <a href="#spatial">空间理解</a>
+      <a href="#affordance">可供性</a>
+      <a href="#fluid">流体</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>CG-World 上的空间、可供性和流体评测</h1>
+      <p class="lead">
+        同一批第三人称成片，分成三列来考视觉模型。空间列问人和物体在哪里、相距多少米、下一帧走到哪。可供性列问这一帧哪里能抓、倒、放、坐。流体列问液柱有多厚、液面升高了多少厘米，以及画面里有没有可见的液柱。三列各有各的金值，不合一个总分。不用另一个视觉模型当流体物理裁判。
+      </p>
+      <div class="tracks">
+        <article class="track-card">
+          <h3>空间理解</h3>
+          <p>答案由 4D 几何计算。定位、关系、布局、人物视角、米、跟踪、轨迹。</p>
+          <b>693 题 · 5 个片段</b>
+        </article>
+        <article class="track-card">
+          <h3>可供性</h3>
+          <p>答案由三维部件投影到该帧。任务句定位、物体、部件、功能分割、可放置和可走区域。</p>
+          <b>59 题 · 26 个镜头</b>
+        </article>
+        <article class="track-card">
+          <h3>流体</h3>
+          <p>厘米来自过检粒子。可见事件由人工签署。数值题先过四条物理准入。</p>
+          <b>18 题 · 2 条厘米金值</b>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>和已发布基准比</h2>
+      <p class="section-note">
+        <a href="https://worldmodelbench-team.github.io/">WorldModelBench</a> 评生成视频是否违反五类物理现象，液体一项由裁判模型看流得是否不自然。
+        <a href="https://haoyi-duan.github.io/WorldScore/">WorldScore</a> 评下一段场景是否跟住相机轨迹。
+        <a href="https://worldbench.github.io/worldlens">WorldLens</a> 评驾驶世界的生成、4D 重建、规划碰撞、下游感知和人类偏好。
+        三家都没有过检粒子的厘米金值，也没有这批成片上的 4D 几何题和部件投影可供性。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>WorldModelBench</th>
+              <th>WorldScore</th>
+              <th>WorldLens</th>
+              <th>这里</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>过检粒子的厘米金值</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="yes">有。杯 1.33 cm，注 0.72 cm</td>
+            </tr>
+            <tr>
+              <td>第三人称成片上的 4D 几何答案（米、跟踪、轨迹）</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="yes">有。693 题</td>
+            </tr>
+            <tr>
+              <td>三维部件投影的抓、倒、放、坐区域</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="yes">有。59 题</td>
+            </tr>
+            <tr>
+              <td>生成视频的物理现象由裁判模型打分</td>
+              <td class="yes">有。液体流得不自然是五项之一</td>
+              <td class="no">无。用相机和运动指标</td>
+              <td class="yes">有。人类偏好，并微调 Qwen3-VL 当裁判</td>
+              <td class="no">不做。Qwen 是被测模型</td>
+            </tr>
+            <tr>
+              <td>相机轨迹上的下一段场景排行</td>
+              <td class="no">无</td>
+              <td class="yes">有。3000 条</td>
+              <td class="no">无</td>
+              <td class="no">不做</td>
+            </tr>
+            <tr>
+              <td>驾驶场景的碰撞和下游感知</td>
+              <td class="no">无</td>
+              <td class="no">无</td>
+              <td class="yes">有</td>
+              <td class="no">不做</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="spatial">
+      <h2>空间理解</h2>
+      <p class="section-note">
+        材料来自 Exo-Understanding。5 个片段做成 693 题，7 类能力。答案由 4D 几何计算，不靠人工看图编。下面的图是已审评测图：绿框是金值，橙框是 deepseek 的回答。这不是流体那 18 题。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th>总分</th>
+              <th>定位</th>
+              <th>关系</th>
+              <th>布局</th>
+              <th>人物视角</th>
+              <th>米</th>
+              <th>跟踪</th>
+              <th>轨迹</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>deepseek-v4.1-flash</td>
+              <td>0.4928</td>
+              <td>0.709</td>
+              <td>0.696</td>
+              <td>0.435</td>
+              <td>0.393</td>
+              <td>0.183</td>
+              <td>0.500</td>
+              <td>0.067</td>
+            </tr>
+            <tr>
+              <td>Qwen2.5-VL-7B-Instruct</td>
+              <td>0.4865</td>
+              <td>0.713</td>
+              <td>0.571</td>
+              <td>0.674</td>
+              <td>0.436</td>
+              <td>0.301</td>
+              <td>0.133</td>
+              <td>0.033</td>
+            </tr>
+            <tr>
+              <td>MiMo-VL-7B-RL</td>
+              <td>0.3046</td>
+              <td>0.209</td>
+              <td>0.607</td>
+              <td>0.609</td>
+              <td>0.406</td>
+              <td>0.215</td>
+              <td>0.107</td>
+              <td>0.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">693 题，2026-11-26。二元题还要看平衡准确率；恒定回答不算能力。米和轨迹仍低。这个总分不能和流体的 0.5294 相加。</p>
+
+      <article class="example">
+        <h3>指出画面中的所有行人</h3>
+        <p class="gold">金值：3 个框。deepseek 画出 3 个，IoU 0.67。</p>
+        <img src="assets/img/spatial/all_people.png" alt="指出所有行人">
+      </article>
+      <article class="example">
+        <h3>从左往右第 4 个行人和第 2 个行人相距多少米</h3>
+        <p class="gold">金值 1.41 m。模型答 2.5 m，这题 0 分。</p>
+        <img src="assets/img/spatial/pair_meters.png" alt="两人相距多少米">
+      </article>
+      <article class="example">
+        <h3>以最左边行人自己的朝向为准，第 4 个行人在他的左边还是右边</h3>
+        <p class="gold">金值：左边。模型答右边。人物视角和画面左右不是同一件事。</p>
+        <img src="assets/img/spatial/ego_left_right.png" alt="人物视角左右">
+      </article>
+      <article class="example">
+        <h3>第一张里最左边的行人，在第二张里的位置</h3>
+        <p class="gold">金值是第二张上的绿框。模型偏到旁边，IoU 0。</p>
+        <img src="assets/img/spatial/next_position.png" alt="跨帧跟踪">
+      </article>
+      <article class="example">
+        <h3>离镜头最近的行人接下来会经过哪 3 个路径点</h3>
+        <p class="gold">绿点是金值路径。橙点是模型路径。轨迹题 deepseek 0.067。</p>
+        <img src="assets/img/spatial/trajectory.png" alt="轨迹预测">
+      </article>
+    </section>
+
+    <section id="affordance">
+      <h2>可供性</h2>
+      <p class="section-note">
+        材料来自 benchmark_affordance_v1。59 道题，26 个镜头。问的是这一帧哪里可以做这件事，不是复现手里正在抓的接触点。答案来自三维部件投影。点落在金值掩码里算命中。下面只放金值图；Qwen 的预测另给一张对照。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th>点命中</th>
+              <th>框 IoU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Qwen2.5-VL-7B-Instruct</td>
+              <td>0.4545</td>
+              <td>0.3158</td>
+            </tr>
+            <tr>
+              <td>DINO</td>
+              <td>0.3636</td>
+              <td>0.3018</td>
+            </tr>
+            <tr>
+              <td>MiMo-VL-7B-RL</td>
+              <td>0.1818</td>
+              <td>0.1783</td>
+            </tr>
+            <tr>
+              <td>InternVL3-8B</td>
+              <td>0.0545</td>
+              <td>0.0412</td>
+            </tr>
+            <tr>
+              <td>Phi-3.5-vision-instruct</td>
+              <td>0.0182</td>
+              <td>0.0000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">59 题，英文评测。任务分布：任务句 18、物体 10、部件 7、功能分割 4、可放置和可走 20。加 SAM3 出掩码是另一套配置，不和上表混写。</p>
+
+      <article class="example">
+        <h3>手应该接触蓝色行李箱的哪块区域</h3>
+        <p class="gold">金值：拉杆。动作类别是拉动。</p>
+        <div class="pair">
+          <div>
+            <img src="assets/img/affordance/Q001_gt.jpg" alt="行李箱拉杆金值">
+            <p class="caption">金值</p>
+          </div>
+          <div>
+            <img src="assets/img/affordance/Q001_qwen.jpg" alt="Qwen 对行李箱的预测">
+            <p class="caption">Qwen2.5-VL-7B 预测</p>
+          </div>
+        </div>
+      </article>
+      <article class="example">
+        <h3>拿起画面中央的咖啡杯，手应该放在哪里</h3>
+        <p class="gold">金值：杯把。动作类别是提起。</p>
+        <img src="assets/img/affordance/Q018_gt.jpg" alt="咖啡杯把">
+      </article>
+      <article class="example">
+        <h3>指出画面右侧的蓝色行李箱</h3>
+        <p class="gold">金值：行李箱的可见区域。这是物体题，不要求落到拉杆。</p>
+        <img src="assets/img/affordance/Q019_gt.jpg" alt="蓝色行李箱物体">
+      </article>
+      <article class="example">
+        <h3>背包上哪些可见部位可以操作</h3>
+        <p class="gold">金值：左肩带、右肩带可穿戴，顶部提手可提起。</p>
+        <img src="assets/img/affordance/Q036_gt.jpg" alt="背包功能部位">
+      </article>
+      <article class="example">
+        <h3>找出可以坐下的空闲座面</h3>
+        <p class="gold">金值：座面上没被占用的可见区域，不是整张椅子。</p>
+        <img src="assets/img/affordance/Q050_gt.jpg" alt="可坐的空闲座面">
+      </article>
+    </section>
+
+    <section id="fluid">
+      <h2>流体</h2>
+      <p class="section-note">
+        材料来自 cgw-fluid-open。18 道已审题。厘米只从过检粒子计算。可见事件由人工签署。注水升高单独成列，不进主均分。下面五条是给读者看的整段；Qwen3-VL-4B 考试时看的是长边 768 的题面帧，不是这些亮色粒子视频。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>主均分</th>
+              <th>题数</th>
+              <th>分列</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Qwen3-VL-4B-Instruct</td>
+              <td>0.5294</td>
+              <td>17，另 1 题单独成列</td>
+              <td>找茬 5/5，交互 3/9，概念 1/2，数值 0/1</td>
+            </tr>
+            <tr>
+              <td>语言先验</td>
+              <td>0.2353</td>
+              <td>17</td>
+              <td>只看题干，不看图。数值题固定答 1.0 cm</td>
+            </tr>
+            <tr>
+              <td>全拒绝</td>
+              <td>0</td>
+              <td>17</td>
+              <td>每题都拒绝</td>
+            </tr>
+            <tr>
+              <td>金值回放</td>
+              <td>1.0</td>
+              <td>17</td>
+              <td>只核对评分程序</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">
+        运行号 d7_prompts_20261210。本地 Qwen3-VL-4B-Instruct，快照 ebb281ec，bfloat16，RTX 4070，不采样，最多 256 个新 token。杯内液柱模型答 1 cm，真值 1.33 cm。注水升高模型答 0.5 cm，真值 0.72 cm，不进 0.5294。这不是排行。
+      </p>
+
+      <article class="example">
+        <h3>杯内液体沿重力方向的厚度是多少厘米</h3>
+        <p class="gold">金值 1.33 cm。第 24 帧侧视，粒子高度 5% 到 95% 的跨度。液体仍在杯内。杯口上方注入的水流不成立。</p>
+        <div class="pair">
+          <img src="assets/img/fluid/cup_poster.png" alt="杯内液柱整段">
+          <img src="assets/img/fluid/cup_detail.png" alt="液柱局部">
+        </div>
+        <a class="play" href="assets/img/fluid/cup.mp4">播放 24 帧</a>
+      </article>
+      <article class="example">
+        <h3>相对第 1 帧，第 24 帧液面升高了多少厘米</h3>
+        <p class="gold">金值升高 0.72 cm，单独成列。橙线是第 1 帧液面。杯口上方落入的连续液柱不成立。</p>
+        <div class="pair">
+          <img src="assets/img/fluid/fill_01.png" alt="注水第1帧">
+          <img src="assets/img/fluid/fill_24.png" alt="注水第24帧">
+        </div>
+        <a class="play" href="assets/img/fluid/fill.mp4">播放 24 帧</a>
+      </article>
+      <article class="example">
+        <h3>哪一帧壶嘴到杯口之间有可见的液柱</h3>
+        <p class="gold">金值是第 1 帧。第 22 帧没有。这不是厘米题。失败的高脚杯解算粒子不是金值。</p>
+        <div class="pair">
+          <img src="assets/img/fluid/pour_poster.png" alt="倒酒第1帧">
+          <img src="assets/img/fluid/pour_overlay.png" alt="壶和杯子叠在成片上">
+        </div>
+        <a class="play" href="assets/img/fluid/pour.mp4">播放第 1 帧到第 22 帧</a>
+      </article>
+      <article class="example">
+        <h3>脚旁哪一帧第一次出现扬起的雪粒</h3>
+        <p class="gold">金值第 25 帧。叠上成片的是脚、骑者和马，不是雪粒子。</p>
+        <img src="assets/img/fluid/snow_overlay.png" alt="扬雪人物位置">
+      </article>
+    </section>
+  </main>
+  <footer>
+    三列分开记分。空间 693 题、可供性 59 题、流体 18 题还在用合成片段扩展。这个页面是总览，不是把三个仓库的代码合成一套评分程序。
+  </footer>
+</body>
+</html>
