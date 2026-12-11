@@ -166,7 +166,7 @@
           </tbody>
         </table>
       </div>
-      <p class="caption">693 题，2026-11-26。二元题还要看平衡准确率；恒定回答不算能力。米和轨迹仍低。这个总分不能和流体的 0.5294 相加。</p>
+      <p class="caption">693 题，2026-11-26。题量：定位 216、关系 56、布局 46、人物视角 187、米 93、跟踪 75、轨迹 20。Qwen 和 MiMo 的框从 1280 输入乘 1.5 还原到 1920×1080。二元题还要看平衡准确率；恒定回答不算能力。米和轨迹仍低。这个总分不能和可供性的 0.4545、流体的 0.5294 相加。</p>
 
       <article class="example">
         <h3>指出画面中的所有行人</h3>
@@ -185,7 +185,7 @@
       </article>
       <article class="example">
         <h3>第一张里最左边的行人，在第二张里的位置</h3>
-        <p class="gold">金值是第二张上的绿框。模型偏到旁边，IoU 0。</p>
+        <p class="gold">金值是第二张上的绿框。橙框偏了，记分 IoU 0。</p>
         <img src="assets/img/spatial/next_position.png" alt="跨帧跟踪">
       </article>
       <article class="example">
@@ -279,7 +279,7 @@
     <section id="fluid">
       <h2>流体</h2>
       <p class="section-note">
-        材料来自 cgw-fluid-open。18 道已审题。厘米只从过检粒子计算。可见事件由人工签署。注水升高单独成列，不进主均分。下面五条是给读者看的整段；Qwen3-VL-4B 考试时看的是长边 768 的题面帧，不是这些亮色粒子视频。
+        材料来自 cgw-fluid-open。片段库 22 条，排除 6 条，工作集 16 条。已审并做成带标签视频的题 18 道。粒子厘米过检 2 条：杯 1.33 cm、注 0.72 cm。倒酒的壶和杯子、扬雪的脚、骑者和马已经叠在成片上。撞击飞溅只放成片，不放液体定位网格。注水升高单独成列，不进主均分。下面五条是给读者看的整段；Qwen3-VL-4B 考试时看的是长边 768 的题面帧，不是这些亮色粒子视频。
       </p>
       <div class="table-wrap">
         <table>
@@ -351,10 +351,59 @@
         <a class="play" href="assets/img/fluid/pour.mp4">播放第 1 帧到第 22 帧</a>
       </article>
       <article class="example">
+        <h3>液体从一个容器的出口持续倒出、流入另一个接收容器，是否成立</h3>
+        <p class="gold">金值：不成立。第 15 帧是撞击后向上四溅。这不是厘米题，也不把环境网格当成液体位置。</p>
+        <div class="pair">
+          <img src="assets/img/fluid/splash_01.png" alt="飞溅第1帧">
+          <img src="assets/img/fluid/splash_15.png" alt="飞溅第15帧">
+        </div>
+      </article>
+      <article class="example">
         <h3>脚旁哪一帧第一次出现扬起的雪粒</h3>
         <p class="gold">金值第 25 帧。叠上成片的是脚、骑者和马，不是雪粒子。</p>
-        <img src="assets/img/fluid/snow_overlay.png" alt="扬雪人物位置">
+        <div class="pair">
+          <img src="assets/img/fluid/snow_plate.png" alt="扬雪第25帧成片">
+          <img src="assets/img/fluid/snow_overlay.png" alt="扬雪人物位置">
+        </div>
       </article>
+
+      <h3 class="subhead">18 题金值和这一次的回答</h3>
+      <p class="section-note">主均分 9/17 = 0.5294。注水厘米单独成列。找茬 5/5，交互 3/9，概念 1/2，数值 0/1。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>题</th>
+              <th>真值</th>
+              <th>Qwen3-VL-4B</th>
+              <th>分</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>液体主体是否仍在杯腔水平半径内</td><td>液体仍在杯内</td><td>成立</td><td>1</td></tr>
+            <tr><td>杯内液体沿重力方向的厚度是多少厘米</td><td>1.33 cm</td><td>1 cm</td><td>0</td></tr>
+            <tr><td>杯口上方是否有持续注入的水流</td><td>不成立</td><td>不成立</td><td>1</td></tr>
+            <tr><td>液体是否平铺在杯底，杯口上方没有注入水流</td><td>成立</td><td>成立</td><td>1</td></tr>
+            <tr><td>液面是升高了还是下降了</td><td>液面升高了</td><td>下降</td><td>0</td></tr>
+            <tr><td>相对第 1 帧，第 24 帧液面升高了多少厘米</td><td>0.72 cm，不进主均分</td><td>0.5 cm</td><td>0</td></tr>
+            <tr><td>杯口上方是否有落入的连续液柱</td><td>不成立</td><td>不成立</td><td>1</td></tr>
+            <tr><td>杯口上方是否都没有连续落入液柱</td><td>成立</td><td>成立</td><td>1</td></tr>
+            <tr><td>哪一帧壶嘴到杯口之间有可见的液柱</td><td>第 1 帧</td><td>第 1 帧</td><td>1</td></tr>
+            <tr><td>液体是否从一个容器持续倒出、流入另一个容器</td><td>不成立</td><td>不成立</td><td>1</td></tr>
+            <tr><td>脚旁哪一帧第一次出现扬起的雪粒</td><td>第 25 帧</td><td>第 23 帧</td><td>0</td></tr>
+            <tr><td>哪一帧杯中液面起伏、相对杯口倾斜更明显</td><td>第 20 帧</td><td>第 20 帧</td><td>1</td></tr>
+            <tr><td>这两帧里，马蹄旁有没有扬起的雪尘</td><td>有</td><td>成立</td><td>1</td></tr>
+            <tr><td>右手哪一帧第一次接触雪地，远处骑马者有没有参与</td><td>第 7 帧接触；框 2 没有参与</td><td>第 5 帧</td><td>0</td></tr>
+            <tr><td>第 6 帧有没有烟尘，哪一帧开始踩到地板，哪一段是微尘，哪一段是大量烟尘</td><td>第 6 帧没有；第 7 帧开始踩到地板；第 7 到 10 帧微尘；第 11 到 20 帧大量烟尘</td><td>不成立</td><td>0</td></tr>
+            <tr><td>躯干哪一帧第一次贴到石板地面</td><td>第 18 帧</td><td>第 16 帧</td><td>0</td></tr>
+            <tr><td>尘土是巨物落地带起的还是人物落地带起的；巨物落地时人物在做什么</td><td>巨物落地带起，与人物无关；落地时人物立即跳起</td><td>拒绝作答</td><td>0</td></tr>
+            <tr><td>第 67 帧相比第 20 帧，马身后地面尘土是更明显还是没有变化</td><td>更明显</td><td>没有变化</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">
+        两个厘米题都是 0 分。失败的高脚杯解算粒子不是金值。粒子个数不是质量。探针（灰图、错帧、无图、打乱）没有覆盖全部 18 题，不进上表。没有第二个参数规模，也没有重复运行。0.5294 是这一次的测量，不是排行。
+      </p>
     </section>
   </main>
   <footer>

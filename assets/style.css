@@ -104,6 +104,7 @@ th { color: var(--muted); font-weight: 600; background: #121722; }
   font-weight: 700;
 }
 .caption { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.subhead { margin: 32px 0 8px; font-size: 18px; }
 footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
