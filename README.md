@@ -1,178 +1,235 @@
 # CG-World Benchmark
 
-同一批第三人称成片，分成三列来考视觉模型。空间列问人和物体在哪里、相距多少米、下一帧走到哪。可供性列问这一帧哪里能抓、倒、放、坐。流体列问液柱有多厚、液面升高了多少厘米，以及画面里有没有可见的液柱。三列各有各的金值，不合一个总分。不用另一个视觉模型当流体物理裁判。
+*The benchmark part of [CG-World: A Large-Scale World-State Dataset for World Model Research](https://arxiv.org/abs/2607.26452).*
 
-[可视化页](index.html)
+## Overview
 
-| | 题量 | | 已跑模型 |
-| --- | --- | --- | --- |
-| 空间理解 | 693 题 · 5 个片段 | 答案由 4D 几何计算。定位、关系、布局、人物视角、米、跟踪、轨迹。 | deepseek-v4.1-flash 0.4928，Qwen2.5-VL-7B 0.4865，MiMo-VL-7B-RL 0.3046 |
-| 可供性 | 59 题 · 26 个镜头 | 答案由三维部件投影到该帧。任务句定位、物体、部件、功能分割、可放置和可走区域。 | Qwen2.5-VL-7B 点命中 0.4545 |
-| 流体 | 18 题 · 2 条厘米金值 | 厘米来自过检粒子。可见事件由人工签署。数值题先过四条物理准入。 | Qwen3-VL-4B 主均分 0.5294，注水厘米单独成列 |
+CG-World consists of three parts: **a protocol, a dataset, and a benchmark**. The protocol defines how world states, observations, actions, and intervention branches are represented and verified. The dataset instantiates the protocol on industrial computer-graphics production projects. The benchmark defines evaluation tasks, data splits, metrics, and reference baselines on a specific subset of the dataset.
 
-## 和已发布基准比
+This repository corresponds to the benchmark part. For the protocol and the full dataset, please refer to the paper.
 
-[WorldModelBench](https://worldmodelbench-team.github.io/) 评生成视频是否违反五类物理现象，液体一项由裁判模型看流得是否不自然。[WorldScore](https://haoyi-duan.github.io/WorldScore/) 评下一段场景是否跟住相机轨迹。[WorldLens](https://worldbench.github.io/worldlens) 评驾驶世界的生成、4D 重建、规划碰撞、下游感知和人类偏好。三家都没有过检粒子的厘米金值，也没有这批成片上的 4D 几何题和部件投影可供性。
+CG-World Benchmark aims to evaluate whether a model can recover, understand, and predict the explicit world state of a scene from cinematic footage. Its core characteristic is that verifiable evaluation ground truth is built from actual records of the production process — including scene geometry, rendered conditions, per-frame object states, and character skeletal states — rather than relying on the evaluated model or other models to make subjective judgments about predictions.
 
-| | WorldModelBench | WorldScore | WorldLens | 这里 |
+The benchmark covers three task families: **scene understanding, geometry-conditioned video generation, and multi-step action prediction**, which respectively examine the model's understanding of spatial state, its adherence to geometric conditions, and its ability to predict future dynamic state.
+
+## Benchmark at a glance
+
+| Task family | Input | Prediction target | Ground truth | Metric |
 | --- | --- | --- | --- | --- |
-| 过检粒子的厘米金值 | 无 | 无 | 无 | 有。杯 1.33 cm，注 0.72 cm |
-| 第三人称成片上的 4D 几何答案（米、跟踪、轨迹） | 无 | 无 | 无 | 有。693 题 |
-| 三维部件投影的抓、倒、放、坐区域 | 无 | 无 | 无 | 有。59 题 |
-| 生成视频的物理现象由裁判模型打分 | 有。液体流得不自然是五项之一 | 无。用相机和运动指标 | 有。人类偏好，并微调 Qwen3-VL 当裁判 | 不做。Qwen 是被测模型 |
-| 相机轨迹上的下一段场景排行 | 无 | 有。3000 条 | 无 | 不做 |
-| 驾驶场景的碰撞和下游感知 | 无 | 无 | 有 | 不做 |
+| Scene understanding | Video frame, camera parameters, and task question | Entity localization, spatial relations, scene layout, person-centric orientation, metric distance, cross-frame identity, future trajectory, and fluid physical quantities | 4D scene geometry, per-frame object state, and audited particle simulations | IoU, exact match, balanced accuracy, absolute error, displacement error |
+| Geometry-conditioned video generation | First frame, metric depth, instance mask, and camera pose | Subsequent video frames under the given geometric conditions | Rendered frames paired exactly with the input conditions | LPIPS, FVD |
+| Multi-step action prediction | Observation history, with task instruction where applicable | Future full-body motion, including root trajectory and per-joint poses | Per-frame skeletal state and root motion in production animation | MPJPE, root displacement error, joint rotation error |
 
-## 空间理解
+## Task definitions
 
-材料来自 Exo-Understanding。5 个片段做成 693 题，7 类能力。答案由 4D 几何计算，不靠人工看图编。绿框是金值，橙框是 deepseek 的回答。
+### 1. Scene Understanding
 
-| 模型 | 总分 | 定位 n=216 | 关系 56 | 布局 46 | 人物视角 187 | 米 93 | 跟踪 75 | 轨迹 20 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| deepseek-v4.1-flash | 0.4928 | 0.709 | 0.696 | 0.435 | 0.393 | 0.183 | 0.500 | 0.067 |
-| Qwen2.5-VL-7B-Instruct | 0.4865 | 0.713 | 0.571 | 0.674 | 0.436 | 0.301 | 0.133 | 0.033 |
-| MiMo-VL-7B-RL | 0.3046 | 0.209 | 0.607 | 0.609 | 0.406 | 0.215 | 0.107 | 0.000 |
+This task family evaluates a model's ability to recover the spatial state of a scene from cinematic footage, understand relations between entities, and infer dynamic changes in the scene. It contains two groups of tasks: geometric understanding and fluid understanding.
 
-693 题，2026-11-26。Qwen 和 MiMo 的框从 1280 输入乘 1.5 还原到 1920×1080。二元题还要看平衡准确率；恒定回答不算能力。米和轨迹仍低。这个总分不能和可供性的 0.4545、流体的 0.5294 相加。
+**1.1 Geometric Understanding**
 
-指出画面中的所有行人。金值 3 个框。deepseek 画出 3 个，IoU 0.67。
+Six task types:
 
-![指出所有行人](assets/img/spatial/all_people.png)
+- **Object Localization**: given a target entity, predict its 2D bounding box in the image.
+- **Spatial Relations & Layout**: judge spatial relations such as left/right, near/far, and front/behind between entities.
+- **Egocentric Spatial Relations**: using the person's own heading as the reference, judge the spatial position of other entities relative to that person, rather than judging in image coordinates.
+- **Metric Distance**: predict the actual spatial distance between entities in meters.
+- **Cross-frame Tracking**: identify and localize the specified entity in later frames, maintaining identity consistency across frames.
+- **Future Trajectory Prediction**: predict the entity's future motion path and spatial position from the current scene state.
 
-从左往右第 4 个行人和第 2 个行人相距多少米。金值 1.41 m。模型答 2.5 m，这题 0 分。
+**Ground truth and evaluation.**
 
-![两人相距多少米](assets/img/spatial/pair_meters.png)
+Ground truth is computed jointly from the 4D scene state and the delivery camera parameters, using entity world coordinates, per-frame object poses, and calibrated camera intrinsics and extrinsics.
 
-以最左边行人自己的朝向为准，第 4 个行人在他的左边还是右边。金值：左边。模型答右边。人物视角和画面左右不是同一件事。
+Different tasks use corresponding metrics:
 
-![人物视角左右](assets/img/spatial/ego_left_right.png)
+- Bounding-box localization: IoU measures the overlap between the predicted and ground-truth boxes.
+- Spatial relations and egocentric spatial relations: exact match; for binary classification tasks, balanced accuracy is additionally reported.
+- Metric distance: absolute error, with a preset tolerance used to decide whether the prediction is correct.
+- Cross-frame tracking: IoU measures the match between the predicted box and the corresponding ground-truth box.
+- Future trajectory: displacement error between predicted and ground-truth waypoints.
 
-第一张里最左边的行人，在第二张里的位置。金值是第二张上的绿框。橙框偏了，记分 IoU 0。
+**1.2 Fluid Understanding**
 
-![跨帧跟踪](assets/img/spatial/next_position.png)
+This group evaluates a model's quantitative understanding of liquid state and its dynamic changes, and contains three types of questions:
 
-离镜头最近的行人接下来会经过哪 3 个路径点。绿点是金值路径。橙点是模型路径。轨迹题 deepseek 0.067。
+- **Liquid-column thickness**: predict the thickness of the liquid column inside a container, in centimeters.
+- **Liquid-level change**: compute the rise or fall of the liquid level relative to a specified reference frame.
+- **Visible-stream event**: judge whether a visible liquid stream exists between two containers.
 
-![轨迹预测](assets/img/spatial/trajectory.png)
+**Ground truth and evaluation.**
 
-## 可供性
+Fluid ground truth comes from audited particle simulations. Numerical questions must pass four physical admissibility checks to ensure the simulation results have reliable physical consistency; visible-stream events are reviewed and signed off by human reviewers.
 
-材料来自 benchmark_affordance_v1。59 道题，26 个镜头。问的是这一帧哪里可以做这件事，不是复现手里正在抓的接触点。答案来自三维部件投影。点落在金值掩码里算命中。加 SAM3 出掩码是另一套配置，不和上表混写。英文评测。
+Numerical tasks are evaluated by absolute error in centimeters, with a preset tolerance used to decide whether a prediction is correct. Visible-stream tasks use exact match; for binary questions, balanced accuracy is additionally reported.
 
-| 模型 | 点命中 | 框 IoU |
-| --- | ---: | ---: |
-| Qwen2.5-VL-7B-Instruct | 0.4545 | 0.3158 |
-| DINO | 0.3636 | 0.3018 |
-| MiMo-VL-7B-RL | 0.1818 | 0.1783 |
-| InternVL3-8B | 0.0545 | 0.0412 |
-| Phi-3.5-vision-instruct | 0.0182 | 0.0000 |
+### 2. Geometry-conditioned Video Generation
 
-任务分布：任务句 18、物体 10、部件 7、功能分割 4、可放置和可走 20。
+This task family evaluates a model's ability to generate subsequent video frames that follow the specified scene structure and camera motion, given explicit geometric conditions.
 
-手应该接触蓝色行李箱的哪块区域。金值：拉杆。左边金值，右边 Qwen2.5-VL-7B 预测。
+**Input conditions.**
 
-| 金值 | Qwen 预测 |
-| --- | --- |
-| ![行李箱拉杆金值](assets/img/affordance/Q001_gt.jpg) | ![Qwen 对行李箱的预测](assets/img/affordance/Q001_qwen.jpg) |
+The model receives the observed frame and three types of geometric conditions. All conditions come directly from scene-state records of the production process, rather than being estimated by a model from the image:
 
-拿起画面中央的咖啡杯，手应该放在哪里。金值：杯把。
+- **Metric Depth**: rendered directly from the scene geometry, with real scale.
+- **Instance Masks**: rasterized from scene entities, preserving instance-level segmentation information.
+- **Camera Poses**: obtained from camera records and calibration in the production process, providing per-frame camera-space transforms.
 
-![咖啡杯把](assets/img/affordance/Q018_gt.jpg)
+**Ground truth and evaluation.**
 
-指出画面右侧的蓝色行李箱。金值：行李箱的可见区域。这是物体题，不要求落到拉杆。
+The prediction target is the actual rendered result of subsequent frames of the same shot, paired frame by frame with the input observed frame and its geometric conditions.
 
-![蓝色行李箱物体](assets/img/affordance/Q019_gt.jpg)
+Because depth, instance masks, and camera poses come from production records rather than being estimated by the evaluated model, this task can independently evaluate the model's ability to generate scene structure, object motion, and viewpoint changes under fixed geometric conditions, avoiding mixing condition-estimation error into video-generation quality evaluation.
 
-背包上哪些可见部位可以操作。金值：左肩带、右肩带可穿戴，顶部提手可提起。
+Generated results are scored with the following metrics:
 
-![背包功能部位](assets/img/affordance/Q036_gt.jpg)
+- **LPIPS**: perceptual difference between generated frames and ground-truth frames.
+- **FVD**: difference between the spatiotemporal feature distributions of generated video and real video.
 
-找出可以坐下的空闲座面。金值：座面上没被占用的可见区域，不是整张椅子。
+### 3. Multi-step Action Prediction
 
-![可坐的空闲座面](assets/img/affordance/Q050_gt.jpg)
+This task family evaluates a model's ability to predict the character's future continuous motion state from historical observations and task instructions, focusing on long-horizon motion prediction rather than single-frame pose estimation.
 
-## 流体
+**Input.**
 
-材料来自 cgw-fluid-open。片段库 22 条，排除 6 条，工作集 16 条。已审并做成带标签视频的题 18 道。粒子厘米过检 2 条：杯 1.33 cm、注 0.72 cm。倒酒的壶和杯子、扬雪的脚、骑者和马已经叠在成片上。撞击飞溅只放成片，不放液体定位网格。注水升高单独成列，不进主均分。失败的高脚杯解算粒子不是金值。粒子个数不是质量。
+The model receives a sequence of historical observations, optionally accompanied by a task instruction that specifies the action or behavioral target the character should perform.
 
-| | 主均分 | 题数 | 分列 |
-| --- | ---: | --- | --- |
-| Qwen3-VL-4B-Instruct | 0.5294 | 17，另 1 题单独成列 | 找茬 5/5，交互 3/9，概念 1/2，数值 0/1 |
-| 语言先验 | 0.2353 | 17 | 只看题干，不看图。数值题固定答 1.0 cm |
-| 全拒绝 | 0 | 17 | 每题都拒绝 |
-| 金值回放 | 1.0 | 17 | 只核对评分程序 |
+**Prediction target.**
 
-运行号 `d7_prompts_20261210`。本地 Qwen3-VL-4B-Instruct，快照 `ebb281ec`，bfloat16，RTX 4070，不采样，最多 256 个新 token。帧是 RGB，长边缩到 768。杯内液柱模型答 1 cm，真值 1.33 cm。注水升高模型答 0.5 cm，真值 0.72 cm，不进 0.5294。这不是排行。下面五条是给读者看的整段，不是送进模型的题面。
+Future motion consists of two related parts:
 
-### 杯内液柱
+- **Root Trajectory**: the continuous motion trajectory of the character's root node in world coordinates, in meters.
+- **Per-joint Pose**: per-frame joint poses of the character skeleton, with 94 joints covering fine-grained structures such as the five-finger joints.
 
-杯内液体沿重力方向的厚度是多少厘米？金值 **1.33 cm**。第 24 帧侧视，粒子高度 5% 到 95% 的跨度。液体仍在杯内。杯口上方注入的水流不成立。
+**Ground truth and evaluation.**
 
-| 整段第 24 帧 | 液柱局部 |
-| --- | --- |
-| ![杯内液柱](assets/img/fluid/cup_poster.png) | ![液柱局部](assets/img/fluid/cup_detail.png) |
+Prediction ground truth comes from per-frame skeletal state and root-motion data recorded during production, covering a fixed future time window rather than a single target frame.
 
-[播放 24 帧](assets/img/fluid/cup.mp4)
+Evaluation metrics:
 
-### 注水升高
+- **MPJPE (Mean Per Joint Position Error)**: average error between predicted and ground-truth joint positions.
+- **Root Displacement Error**: error between the predicted and true displacement of the character root.
+- **Joint Rotation Error**: angular error between predicted and true joint rotations, in degrees.
 
-相对第 1 帧，第 24 帧液面升高了多少厘米？金值升高 **0.72 cm**，单独成列。橙线是第 1 帧液面。杯口上方落入的连续液柱不成立。
+By evaluating both root trajectory and per-joint poses, this task measures the model's ability to predict the character's dynamic state at both the global-motion and local-limb levels.
 
-| 第 1 帧 | 第 24 帧 |
-| --- | --- |
-| ![注水第1帧](assets/img/fluid/fill_01.png) | ![注水第24帧](assets/img/fluid/fill_24.png) |
+## Related Benchmarks
 
-[播放 24 帧](assets/img/fluid/fill.mp4)
+The table compares CG-World with three representative world-model benchmarks in terms of observation input, geometric state, dynamic state, physical understanding, and evaluation mechanism.
 
-### 倒酒
+| Evaluation dimension | WorldModelBench | WorldScore | WorldLens | CG-World Benchmark |
+| --- | --- | --- | --- | --- |
+| Image / video observation | ✅ | ✅ | ✅ | ✅ |
+| Text prompt / task instruction | ✅ | ✅ | ✅ | ✅ |
+| Camera parameters / trajectory | ❌ | ✅ Camera trajectory control | △ Multi-view and novel-view evaluation | ✅ Intrinsics and per-frame pose |
+| Depth information | ❌ | △ SLAM-estimated depth | △ Model-estimated depth | ✅ Metric depth ground truth |
+| 3D boxes and object detection | ❌ | ❌ | ✅ 3D object detection | ✅ 3D bounding-box ground truth |
+| Object tracking and instance identity | ❌ | ❌ | ✅ 3D multi-object tracking | ✅ Cross-frame instance ID |
+| 3D geometry / reconstruction / occupancy | ❌ | △ SLAM-based 3D consistency | ✅ 4D reconstruction and occupancy prediction | ✅ Per-frame scene mesh |
+| Skeleton and full-body motion | ❌ | ❌ | ❌ | ✅ 94 joints and root trajectory |
+| Quantitative fluid physics | △ Physical plausibility judgment | △ Dynamics and motion metrics | △ Physical plausibility evaluation | ✅ Centimeter-level physical quantities |
+| Physical plausibility evaluation | ✅ Model-judged | △ Dynamic consistency evaluation | ✅ Human evaluation with model-assisted scoring | ✅ Simulation admissibility audit and human confirmation |
 
-哪一帧壶嘴到杯口之间有可见的液柱？金值是第 1 帧。第 22 帧没有。这不是厘米题。
+**Notes:**
 
-| 第 1 帧 | 壶和杯子叠在成片上 |
-| --- | --- |
-| ![倒酒第1帧](assets/img/fluid/pour_poster.png) | ![倒酒实例](assets/img/fluid/pour_overlay.png) |
+- ✅ indicates that the benchmark explicitly includes the corresponding evaluation task, data condition, or evaluation capability.
+- △ indicates that it involves a related capability, but the implementation or data attribute differs from CG-World and does not represent the same kind of explicit ground truth.
+- ❌ indicates that the item is not an explicit benchmark component of that benchmark.
 
-[播放第 1 帧到第 22 帧](assets/img/fluid/pour.mp4)
+The meaning and comparison basis of each dimension:
 
-### 撞击飞溅
+- **Image / video observation**: the visual observation input used by the benchmark.
+- **Text prompt / task instruction**: textual conditions for generation tasks, or instructions describing a target behavior.
+- **Camera parameters / trajectory**: camera intrinsics and extrinsics, per-frame pose, multi-view geometric relations, and camera-trajectory control during generation. The specific form differs across benchmarks.
+- **Depth information**: explicit depth conditions, depth estimation results, and their temporal consistency. CG-World uses production-level depth ground truth with real scale.
+- **3D boxes and object detection**: 3D object localization, object-detection tasks, and corresponding evaluation capabilities.
+- **Object tracking and instance identity**: cross-frame object association, motion continuity, and instance identity consistency.
+- **3D geometry / reconstruction / occupancy**: scene meshes, 4D scene reconstruction, 3D occupancy prediction, and geometric consistency evaluation.
+- **Skeleton and full-body motion**: per-frame joint poses of a character skeleton, root-node motion, and future full-body motion prediction.
+- **Quantitative fluid physics**: quantifiable physical states such as liquid-column thickness, level change, and liquid flow. Evaluating whether fluid motion is plausible is not equivalent to providing quantitative physical ground truth.
+- **Physical plausibility evaluation**: evaluating whether a generated scene or dynamic process follows physical laws, which may use automatic models, human evaluation, or simulation-data auditing.
 
-液体从一个容器的出口持续倒出、流入另一个接收容器，是否成立？金值：**不成立**。第 15 帧是撞击后向上四溅。
+**CG-World's core positioning:**
 
-| 第 1 帧 | 第 15 帧 |
-| --- | --- |
-| ![飞溅第1帧](assets/img/fluid/splash_01.png) | ![飞溅第15帧](assets/img/fluid/splash_15.png) |
+Existing benchmarks evaluate world models along multiple dimensions such as visual quality, generation controllability, temporal consistency, spatial reconstruction, physical plausibility, and downstream tasks, but these evaluations usually rely on model estimation, automatic evaluators, or human subjective judgment.
 
-### 扬雪
+CG-World's distinction: **explicit world state from the industrial graphics production process is turned into traceable, verifiable, and reusable evaluation ground truth.**
 
-脚旁哪一帧第一次出现扬起的雪粒？金值 **第 25 帧**。叠上成片的是脚、骑者和马，不是雪粒子。
+Through scene geometry, camera parameters, per-frame object states, fluid simulation, and character skeletal animation in production records, CG-World provides unified state-level supervision and evaluation for scene understanding, geometry-conditioned generation, and multi-step action prediction, extending world-model evaluation from comparison of visual results to quantitative verification of real scene state and its dynamic evolution.
 
-| 第 25 帧 | 人物位置 |
-| --- | --- |
-| ![扬雪第25帧](assets/img/fluid/snow_plate.png) | ![扬雪实例](assets/img/fluid/snow_overlay.png) |
+## Examples
 
-### 18 题金值和这一次的回答
+### Scene understanding: metric distance
 
-主均分 9/17 = 0.5294。注水厘米单独成列。
+![Metric distance](assets/img/spatial/metric_distance.jpg)
 
-| 题 | 真值 | Qwen3-VL-4B | 分 |
-| --- | --- | --- | ---: |
-| 液体主体是否仍在杯腔水平半径内 | 液体仍在杯内 | 成立 | 1 |
-| 杯内液体沿重力方向的厚度是多少厘米 | 1.33 cm | 1 cm | 0 |
-| 杯口上方是否有持续注入的水流 | 不成立 | 不成立 | 1 |
-| 液体是否平铺在杯底，杯口上方没有注入水流 | 成立 | 成立 | 1 |
-| 液面是升高了还是下降了 | 液面升高了 | 下降 | 0 |
-| 相对第 1 帧，第 24 帧液面升高了多少厘米 | 0.72 cm，不进主均分 | 0.5 cm | 0 |
-| 杯口上方是否有落入的连续液柱 | 不成立 | 不成立 | 1 |
-| 杯口上方是否都没有连续落入液柱 | 成立 | 成立 | 1 |
-| 哪一帧壶嘴到杯口之间有可见的液柱 | 第 1 帧 | 第 1 帧 | 1 |
-| 液体是否从一个容器持续倒出、流入另一个容器 | 不成立 | 不成立 | 1 |
-| 脚旁哪一帧第一次出现扬起的雪粒 | 第 25 帧 | 第 23 帧 | 0 |
-| 哪一帧杯中液面起伏、相对杯口倾斜更明显 | 第 20 帧 | 第 20 帧 | 1 |
-| 这两帧里，马蹄旁有没有扬起的雪尘 | 有 | 成立 | 1 |
-| 右手哪一帧第一次接触雪地，远处骑马者有没有参与 | 第 7 帧接触；框 2 没有参与 | 第 5 帧 | 0 |
-| 第 6 帧有没有烟尘，哪一帧开始踩到地板，哪一段是微尘，哪一段是大量烟尘 | 第 6 帧没有；第 7 帧开始踩到地板；第 7 到 10 帧微尘；第 11 到 20 帧大量烟尘 | 不成立 | 0 |
-| 躯干哪一帧第一次贴到石板地面 | 第 18 帧 | 第 16 帧 | 0 |
-| 尘土是巨物落地带起的还是人物落地带起的；巨物落地时人物在做什么 | 巨物落地带起，与人物无关；落地时人物立即跳起 | 拒绝作答 | 0 |
-| 第 67 帧相比第 20 帧，马身后地面尘土是更明显还是没有变化 | 更明显 | 没有变化 | 0 |
+*Ground truth: the actual spatial distance between pedestrian A and pedestrian B is 1.41 m, computed from 4D scene geometry.*
 
-两个厘米题都是 0 分。探针（灰图、错帧、无图、打乱）没有覆盖全部 18 题，不进上表。没有第二个参数规模，也没有重复运行。WorldModelBench 的液体项是「流得不自然」，不是厘米。
+### Scene understanding: person-centric orientation
+
+![Person view](assets/img/spatial/person_view.jpg)
+
+*Question: relative to the leftmost pedestrian's own heading, is the 4th pedestrian to his left or right?*
+
+### Scene understanding: fluid physical quantity
+
+![Level rise](assets/img/fluid/fill_rise.png)
+
+*Question: how much did the liquid level rise at frame 24 relative to frame 1? Ground truth: 0.72 cm. The orange line marks the frame-1 liquid level; the bar on the right is 2 cm.*
+
+### Geometry-conditioned video generation
+
+![Video generation](assets/img/video_gen/sample.jpg)
+
+*Input observed frame with corresponding metric depth, instance mask, and other geometric conditions; the target subsequent frame is generated and compared with the actual rendered result of the production process.*
+
+### Multi-step action prediction
+
+![Action prediction](assets/img/action/trajectory.jpg)
+
+*Green shows observed motion derived from per-frame object poses; orange shows the root-node trajectory in the future prediction target. Only the root-trajectory part of the full-body target is drawn; per-joint poses are not plotted.*
+
+## Availability
+
+The current repository provides the benchmark description, task definitions, and visual examples.
+
+The full version plans to release:
+
+- Benchmark test items and corresponding answers;
+- Audited geometric and physical condition data;
+- Frozen data splits and evaluation sets;
+- Unified model submission specifications and evaluation instructions;
+- A public model leaderboard.
+
+## Citation
+
+If you use this benchmark in research or comparisons, please cite the CG-World paper:
+
+```bibtex
+@article{cai2026cgworld,
+  title   = {CG-World: A Large-Scale World-State Dataset for World Model Research},
+  author  = {Cai, Yiming and Yu, Fangjie and Yu, Meiqing and Shi, Ziyue and Guo, Yong and Yuan, Pengfei},
+  journal = {arXiv preprint arXiv:2607.26452},
+  year    = {2026}
+}
+```
+
+## Contributors
+
+- [YimingCAI-cgyear](https://github.com/YimingCAI-cgyear)
+- [DevXiaoYan](https://github.com/DevXiaoYan)
+- [lookmedandan](https://github.com/lookmedandan)
+- [lyt1980001730](https://github.com/lyt1980001730)
+- [yuc7508-netizen](https://github.com/yuc7508-netizen)
+- [Echo-723](https://github.com/Echo-723)
+- [fjyu95](https://github.com/fjyu95)
+- [Lsmisl](https://github.com/Lsmisl)
+- [Tulta21](https://github.com/Tulta21)
+- [sandraphillips7122-collab](https://github.com/sandraphillips7122-collab)
+- Codex (OpenAI)
+
+## License
+
+This repository is released under the [MIT License](LICENSE).
+
+Sample images are taken from the CG-World dataset and are used only for benchmark task illustration and visual display. The full benchmark data and its use will follow the data license terms of the CG-World dataset.

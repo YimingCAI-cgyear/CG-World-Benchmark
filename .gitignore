@@ -1,4 +1,11 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
-txt
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use CG-World Benchmark, please cite the CG-World paper."
+title: "CG-World Benchmark"
+abstract: "Benchmark of CG-World: scene understanding, conditioned video generation, and multi-step action prediction."
+type: software
+authors:
+  - family-names: Cai
+    given-names: Yiming
+  - family-names: Yu
+    given-names: Fangjie
+  - family-names: Yu
+    given-names: Meiqing
+  - family-names: Shi
+    given-names: Ziyue
+  - family-names: Guo
+    given-names: Yong
+  - family-names: Yuan
+    given-names: Pengfei
+repository-code: "https://github.com/YimingCAI-cgyear/CG-World-Benchmark"
+license: MIT
+preferred-citation:
+  type: article
+  title: "CG-World: A Large-Scale World-State Dataset for World Model Research"
+  authors:
+    - family-names: Cai
+      given-names: Yiming
+    - family-names: Yu
+      given-names: Fangjie
+    - family-names: Yu
+      given-names: Meiqing
+    - family-names: Shi
+      given-names: Ziyue
+    - family-names: Guo
+      given-names: Yong
+    - family-names: Yuan
+      given-names: Pengfei
+  year: 2026
+  url: "https://arxiv.org/abs/2607.26452"
+  identifiers:
+    - type: other
+      value: "arXiv:2607.26452"
