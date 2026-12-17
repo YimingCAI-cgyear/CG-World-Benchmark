@@ -195,7 +195,7 @@ Through scene geometry, camera parameters, per-frame object states, fluid simula
 
 The current repository provides the benchmark description, task definitions, and visual examples.
 
-A 1,000-question test sample (`test_data_sample/`, 117 MB) is hosted on Hugging Face: [**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark). Download it with:
+A 901-question cleaned test sample (`test_data_sample/`, 106 MB) is hosted on Hugging Face: [**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark). Download it with:
 
 ```bash
 hf download --repo-type dataset YimingCAI-cgyear/CG-World-Benchmark --local-dir .

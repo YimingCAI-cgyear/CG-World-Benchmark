@@ -195,7 +195,7 @@ CG-World 的差异化在于：**将工业级图形制作过程中的显式世界
 
 当前仓库提供基准介绍、任务定义及可视化示例。
 
-包含 1,000 道题目的测试样例（`test_data_sample/`，117 MB）托管在 Hugging Face：[**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)。可通过以下命令下载：
+包含 901 道题目的清洗后测试样例（`test_data_sample/`，106 MB）托管在 Hugging Face：[**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)。可通过以下命令下载：
 
 ```bash
 hf download --repo-type dataset YimingCAI-cgyear/CG-World-Benchmark --local-dir .
