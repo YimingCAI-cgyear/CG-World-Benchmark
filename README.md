@@ -22,44 +22,59 @@ Together, these tasks assess a model's ability to understand, generate, and pred
 
 ## Benchmark at a Glance
 
-| Task Family | Input | Prediction Target | Ground Truth | Metrics |
-| --- | --- | --- | --- | --- |
-| Scene Understanding | Video frames, camera parameters, and task questions | Object localization, spatial relations, scene layout, egocentric orientation, metric distances, cross-frame identity, future trajectories, and fluid physical quantities | 4D scene geometry, per-frame object states, and audited particle simulations | IoU, exact match, balanced accuracy, absolute error, displacement error |
-| Geometry-conditioned Video Generation | Initial frame, metric depth, instance masks, and camera poses | Subsequent video frames under specified geometric conditions | Production-rendered frames paired with the corresponding input conditions | LPIPS, FVD |
-| Multi-step Action Prediction | Observation history, optionally with task instructions | Future full-body motion, including root trajectories and per-joint poses | Per-frame skeletal states and root motion recorded in production animation | MPJPE, root displacement error, joint rotation error |
+| Task Family | Evaluation Groups | Evaluation Capability |
+| --- | --- | --- |
+| Scene Understanding | Geometry, Affordance, Fluid | Recovering and interpreting spatial and physical states from visual observations, including geometric relations, scene layout, object and part affordance, metric quantities, dynamic changes, and fluid phenomena |
+| Geometry-conditioned Video Generation | — | Generating subsequent video frames that adhere to explicit geometric conditions and camera configurations |
+| Multi-step Action Prediction | — | Predicting future character motion and full-body dynamic states from observation history and optional task instructions |
 
 ## Task Definitions
 
 ### 1. Scene Understanding
 
-This task family evaluates a model's ability to recover scene geometry, understand spatial relationships between entities, and infer dynamic changes from cinematic footage. It consists of two task groups: geometric understanding and fluid understanding.
+This task family evaluates a model's ability to recover scene geometry, understand spatial and functional relationships between entities, and infer dynamic changes from cinematic footage. Evaluation is organized into three groups corresponding to the benchmark test-set task groups: **Geometry** (`geometry_understanding`), **Affordance** (`affordance_understanding`), and **Fluid** (`fluid_understanding`).
 
-#### 1.1 Geometric Understanding
+#### 1.1 Geometry (`geometry_understanding`)
 
-Six task types are included:
+**Tasks**
 
-- **Object Localization**: Predict the 2D bounding box of a specified entity in an image.
+- **Object Localization**: Predict the 2D bounding box or region of a specified entity in an image.
+- **Grounded Localization**: Localize the target entity specified by a referring expression as a bounding box or region.
 - **Spatial Relations & Layout**: Identify spatial relationships between entities, such as left/right, near/far, and front/behind.
 - **Egocentric Spatial Relations**: Determine the spatial position of other entities relative to a person's own heading, rather than using image coordinates as the reference frame.
 - **Metric Distance**: Estimate the actual spatial distance between entities in meters.
 - **Cross-frame Tracking**: Identify and localize a specified entity across subsequent frames while maintaining instance identity.
 - **Future Trajectory Prediction**: Predict an entity's future motion path and spatial positions based on the current scene state.
+- **Instance Counting**: Count the number of instances that match a specified criterion.
+- **Depth Relation**: Determine relative depth relationships between entities.
+- **Visibility Reasoning**: Judge the visibility or occlusion state of an entity.
+- **Temporal Change**: Determine whether and how a scene attribute changes over time.
 
 **Ground Truth and Evaluation**
 
 Ground truth is derived jointly from the 4D scene state and production camera parameters, using entity world coordinates, per-frame object poses, and calibrated camera intrinsics and extrinsics.
 
-Each task is evaluated using the corresponding metric:
+Tasks are evaluated according to their answer type: bounding-box localization and tracking use IoU; point-based localization and relations use point-in-mask accuracy; choice and bool questions use exact match (with balanced accuracy additionally reported for binary tasks); numeric questions such as metric distance and instance counting use absolute error within a predefined tolerance; and future trajectory prediction uses displacement error between predicted and ground-truth waypoints.
 
-- **Object localization**: IoU measures the overlap between predicted and ground-truth bounding boxes.
-- **Spatial relations and egocentric spatial relations**: Exact match; balanced accuracy is additionally reported for binary classification tasks.
-- **Metric distance**: Absolute error, with a predefined tolerance threshold for determining correctness.
-- **Cross-frame tracking**: IoU measures the overlap between predicted and ground-truth bounding boxes.
-- **Future trajectory prediction**: Displacement error measures the difference between predicted and ground-truth waypoints.
+#### 1.2 Affordance (`affordance_understanding`)
 
-#### 1.2 Fluid Understanding
+**Tasks**
 
-This task group evaluates a model's quantitative understanding of liquid states and their dynamic changes. It includes three types of questions:
+- **Object Localization**: Localize the task-relevant object specified in the prompt.
+- **Part Localization**: Localize a specified object part.
+- **Affordance Grounding**: Given a task description, mark the visible region of the object that should be contacted or used to accomplish the task, and describe the action category.
+- **Functional Part Segmentation**: Identify all operable or functional parts of an object and describe the function of each part.
+- **Spatial Affordance**: Evaluate spatial affordance properties such as the region, direction, or width of an action-relevant spatial route.
+
+**Ground Truth and Evaluation**
+
+Ground truth is derived from instance- and part-level masks, reference points, bounding boxes, route annotations, and action/function descriptions recorded for each task.
+
+Localization and segmentation are evaluated using IoU for boxes and point-in-mask localization F1 for regions; action and function descriptions are evaluated by an LLM judge (scores of 0, 0.5, or 1); choice questions use exact match; and numeric questions such as route width use absolute error within a predefined tolerance.
+
+#### 1.3 Fluid (`fluid_understanding`)
+
+This group evaluates a model's quantitative understanding of liquid states and their dynamic changes. It includes three types of questions:
 
 - **Liquid-column Thickness**: Predict the thickness of a liquid column inside a container, measured in centimeters.
 - **Liquid-level Change**: Calculate the rise or fall in liquid level relative to a specified reference frame.
@@ -69,7 +84,7 @@ This task group evaluates a model's quantitative understanding of liquid states 
 
 Fluid ground truth is derived from audited particle simulations. Numerical tasks must pass four physical admissibility checks to ensure the physical consistency of the simulation results. Visible-stream events are independently reviewed and verified by human reviewers.
 
-Numerical predictions are evaluated using absolute error in centimeters, with a predefined tolerance threshold for determining correctness. Visible-stream events are evaluated using exact match, with balanced accuracy additionally reported for binary classification tasks.
+Numerical predictions are evaluated using absolute error in centimeters with a predefined tolerance threshold. Free-form fluid descriptions are evaluated by an LLM judge, visible-stream events use exact match, and balanced accuracy is additionally reported for binary classification tasks.
 
 ### 2. Geometry-conditioned Video Generation
 
@@ -123,7 +138,7 @@ By evaluating both root trajectories and per-joint poses, this task captures fut
 
 ## Evaluation Results
 
-The following table reports the results of 12 vision-language models on the benchmark test sample, grouped by task type.
+The following table reports the results of 12 vision-language models on the benchmark test sample. Results are reported separately for the three Scene Understanding evaluation groups defined in Section 1: **Geometry**, **Affordance**, and **Fluid** (corresponding to the test-set groups `geometry_understanding`, `affordance_understanding`, and `fluid_understanding`).
 
 Task-type scores are item-level means over the questions in each group. Free-form action/function and fluid-text responses are evaluated by an LLM judge (Qwen3-VL-8B-Instruct) as part of the evaluation protocol. Deterministic metric definitions are provided in `eval/scoring.py`, judge prompts in `eval/judge.py`, and detailed per-metric summaries are generated by `eval/summarize_results.py`.
 
