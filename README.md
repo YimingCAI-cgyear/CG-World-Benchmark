@@ -1,6 +1,6 @@
 # CG-World Benchmark
 
-[**📄 Paper**](https://arxiv.org/abs/2607.26452) | [**🗂️ Dataset**](https://github.com/YimingCAI-cgyear/CG-World-Dataset) | [**🤖 Application**](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking) | [**中文版**](readme_zh.md)
+[**📄 Paper**](https://arxiv.org/abs/2607.26452) | [**🗂️ Dataset**](https://github.com/YimingCAI-cgyear/CG-World-Dataset) | [**🤗 Benchmark Data**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark) | [**🤖 Application**](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking) | [**中文版**](readme_zh.md)
 
 *The benchmark part of [CG-World: A Large-Scale World-State Dataset for World Model Research](https://arxiv.org/abs/2607.26452).*
 
@@ -194,6 +194,14 @@ Through scene geometry, camera parameters, per-frame object states, fluid simula
 ## Availability
 
 The current repository provides the benchmark description, task definitions, and visual examples.
+
+A 1,000-question test sample (`test_data_sample/`, 117 MB) is hosted on Hugging Face: [**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark). Download it with:
+
+```bash
+hf download --repo-type dataset YimingCAI-cgyear/CG-World-Benchmark --local-dir .
+```
+
+After downloading, `test_data_sample/` is at the repository root and can be used directly with the scripts in [`eval/`](eval/).
 
 The full version plans to release:
 
