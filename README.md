@@ -1,6 +1,6 @@
 # CG-World Benchmark
 
-[**📄 Paper**](https://arxiv.org/abs/2607.26452) | [**🗂️ Dataset**](https://github.com/YimingCAI-cgyear/CG-World-Dataset) | [**🤗 Benchmark Data**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark) | [**🤖 Application**](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking) | [**中文版**](readme_zh.md)
+**[📄 Paper](https://arxiv.org/abs/2607.26452)** | **[🗂️ Dataset](https://github.com/YimingCAI-cgyear/CG-World-Dataset)** | **[🤗 Benchmark Data](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)** | **[🤖 Application](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking)** | **[中文版](readme_zh.md)**
 
 *The benchmark component of [CG-World: A Large-Scale World-State Dataset for World Model Research](https://arxiv.org/abs/2607.26452).*
 
@@ -164,7 +164,6 @@ No aggregated overall score is defined.
 - **Top models:** GPT 6.3 Astra leads Geometry (0.9177) and Affordance (0.7757); GPT 6.2 Sol leads Fluid (0.8056) and ranks second on the other two task groups.
 - **Capability gaps:** Models are relatively strong on basic spatial relations, object localization, cross-frame tracking, and visible liquid-flow events, but struggle with future trajectory prediction (best score 0.3860), metric distance estimation (only GPT 6.3 Astra exceeds 0.90, while most models are below 0.50), and liquid-level change.
 - **Answer types:** Binary questions and box localization are the most reliable, while numerical estimation and point-based tasks remain challenging; GPT 6.3 Astra leads again on `number` (0.8431, MAE 0.6916) and `grounding` F1 (0.9023), and GPT 6.2 Sol achieves the highest judged `text` score (0.8636).
-- **Interpretation caveats:** Coordinate-normalization conventions, self-judging by Qwen3-VL-8B-Instruct, and response biases or missing responses in some models affect cross-model comparisons.
 
 For full per-task and per-answer-type results, response-distribution analysis, and detailed evaluation caveats, see [Evaluation Results Analysis](eval/results_analysis.md) ([中文版](eval/results_analysis_zh.md)).
 
@@ -250,7 +249,7 @@ This repository provides the benchmark description, task definitions, visual exa
 
 The current test sample (`test_data_sample/`, 106 MB) is hosted on Hugging Face:
 
-[**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)
+**[YimingCAI-cgyear/CG-World-Benchmark](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)**
 
 Download it using:
 

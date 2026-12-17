@@ -1,6 +1,6 @@
 # CG-World Benchmark
 
-[**📄 论文**](https://arxiv.org/abs/2607.26452) | [**🗂️ 数据集**](https://github.com/YimingCAI-cgyear/CG-World-Dataset) | [**🤗 基准数据**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark) | [**🤖 应用**](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking) | [**English Version**](README.md)
+**[📄 论文](https://arxiv.org/abs/2607.26452)** | **[🗂️ 数据集](https://github.com/YimingCAI-cgyear/CG-World-Dataset)** | **[🤗 基准数据](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)** | **[🤖 应用](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking)** | **[English Version](README.md)**
 
 *[CG-World: A Large-Scale World-State Dataset for World Model Research](https://arxiv.org/abs/2607.26452) 的基准部分。*
 
@@ -164,7 +164,6 @@ CG-World Benchmark 评估模型从影视级画面中恢复、理解并预测显�
 - **领先模型：**GPT 6.3 Astra 在几何理解（0.9177）与可供性理解（0.7757）上领先；GPT 6.2 Sol 在流体理解上领先（0.8056），并在另外两个任务组中排名第二。
 - **能力差距：**模型在基础空间关系、物体定位、跨帧跟踪和可见液流事件上表现相对较强，但在未来轨迹预测（最高分 0.3860）、米制距离估计（仅 GPT 6.3 Astra 超过 0.90，多数模型低于 0.50）及液面变化上仍存在明显困难。
 - **答案类型：**二值题目与包围盒定位最为可靠，数值估计和基于点的任务仍具挑战性；GPT 6.3 Astra 在 `number`（0.8431，MAE 0.6916）与 `grounding` F1（0.9023）上领先，GPT 6.2 Sol 获得最高的 `text` 评判得分（0.8636）。
-- **解读注意事项：**坐标归一化约定、Qwen3-VL-8B-Instruct 的自评，以及部分模型的回答偏差或缺失回答会影响跨模型比较。
 
 按任务、按答案类型的完整结果、回答分布分析及详细评测注意事项见[评测结果分析](eval/results_analysis_zh.md)（[English Version](eval/results_analysis.md)）。
 
@@ -250,7 +249,7 @@ CG-World 采用不同的路径：**将工业级 CG 制作过程中的显式世�
 
 当前测试样例（`test_data_sample/`，106 MB）托管在 Hugging Face：
 
-[**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)
+**[YimingCAI-cgyear/CG-World-Benchmark](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)**
 
 可使用以下命令下载：
 
