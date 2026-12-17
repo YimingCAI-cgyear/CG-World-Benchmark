@@ -115,6 +115,64 @@ Evaluation metrics:
 
 By evaluating both root trajectory and per-joint poses, this task measures the model's ability to predict the character's dynamic state at both the global-motion and local-limb levels.
 
+## Evaluation results
+
+Results of 12 vision-language models on the test sample, organized by task type. Task-type scores are item-level means over the questions in each group. Free-form action/function and fluid-text answers are evaluated by an LLM judge (Qwen3-VL-8B-Instruct) as part of the evaluation protocol; deterministic metric definitions are in `eval/scoring.py`, judge prompts in `eval/judge.py`, and full per-metric summaries are produced by `eval/summarize_results.py`. No single overall score is defined.
+
+| Model | Geometry | Affordance | Fluid |
+| --- | ---: | ---: | ---: |
+| GPT 6.3 Astra | 0.9177 | 0.7757 | 0.7778 |
+| GPT 6.2 Sol | 0.8514 | 0.7448 | 0.8056 |
+| Claude Opus 5.5 | 0.6898 | 0.4967 | 0.6111 |
+| Claude Sonnet 5.5 | 0.7610 | 0.5653 | 0.7222 |
+| Claude Fable 5.2 | 0.4246 | 0.3536 | 0.4444 |
+| Gemini 4 Argon | 0.5037 | 0.2151 | 0.6667 |
+| Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
+| Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
+| Doubao Seed 2.2 Turbo | 0.6772 | 0.2877 | 0.7222 |
+| DeepSeek v4.1 Flash | 0.6601 | 0.3226 | 0.7500 |
+| GLM-5.4 | 0.7680 | 0.6779 | 0.6389 |
+| Qwen3-VL-8B-Instruct | 0.5215 | 0.4214 | 0.5556 |
+
+Notes:
+- Geometry, Affordance, and Fluid correspond to the three scene-understanding task groups; detailed per-answer-type metrics and LLM-judge results are stored in the evaluation summaries (`eval/results/`).
+- Qwen3-VL-8B-Instruct and Doubao Seed 2.1 Pro emit 0–1000 normalized coordinates, converted to pixels before scoring. Gemini 4 Argon and Doubao Seed 2.2 Turbo mix pixel and normalized coordinates across items; outputs are auto-converted per item (≤1000 treated as normalized) before scoring. Gemini 4 Argon localization remains low because part of its raw box output is off-target or inconsistently ordered.
+- Qwen3-VL-8B-Instruct also serves as the LLM judge; its own judge evaluation is self-judged.
+
+Full per-task and per-answer-type results, response-distribution analysis, and evaluation caveats are provided in [Evaluation Results Analysis](eval/results_analysis.md) ([中文版](eval/results_analysis_zh.md)).
+
+## Examples
+
+### Scene understanding: metric distance
+
+![Metric distance](assets/img/spatial/metric_distance.jpg)
+
+*Ground truth: the actual spatial distance between pedestrian A and pedestrian B is 1.41 m, computed from 4D scene geometry.*
+
+### Scene understanding: person-centric orientation
+
+![Person view](assets/img/spatial/person_view.jpg)
+
+*Question: relative to the leftmost pedestrian's own heading, is the 4th pedestrian to his left or right?*
+
+### Scene understanding: fluid physical quantity
+
+![Level rise](assets/img/fluid/fill_rise.png)
+
+*Question: how much did the liquid level rise at frame 24 relative to frame 1? Ground truth: 0.72 cm. The orange line marks the frame-1 liquid level; the bar on the right is 2 cm.*
+
+### Geometry-conditioned video generation
+
+![Video generation](assets/img/video_gen/sample.jpg)
+
+*Input observed frame with corresponding metric depth, instance mask, and other geometric conditions; the target subsequent frame is generated and compared with the actual rendered result of the production process.*
+
+### Multi-step action prediction
+
+![Action prediction](assets/img/action/trajectory.jpg)
+
+*Green shows observed motion derived from per-frame object poses; orange shows the root-node trajectory in the future prediction target. Only the root-trajectory part of the full-body target is drawn; per-joint poses are not plotted.*
+
 ## Related Benchmarks
 
 The table compares CG-World with three representative world-model benchmarks in terms of observation input, geometric state, dynamic state, physical understanding, and evaluation mechanism.
@@ -159,43 +217,11 @@ CG-World's distinction: **explicit world state from the industrial graphics prod
 
 Through scene geometry, camera parameters, per-frame object states, fluid simulation, and character skeletal animation in production records, CG-World provides unified state-level supervision and evaluation for scene understanding, geometry-conditioned generation, and multi-step action prediction, extending world-model evaluation from comparison of visual results to quantitative verification of real scene state and its dynamic evolution.
 
-## Examples
-
-### Scene understanding: metric distance
-
-![Metric distance](assets/img/spatial/metric_distance.jpg)
-
-*Ground truth: the actual spatial distance between pedestrian A and pedestrian B is 1.41 m, computed from 4D scene geometry.*
-
-### Scene understanding: person-centric orientation
-
-![Person view](assets/img/spatial/person_view.jpg)
-
-*Question: relative to the leftmost pedestrian's own heading, is the 4th pedestrian to his left or right?*
-
-### Scene understanding: fluid physical quantity
-
-![Level rise](assets/img/fluid/fill_rise.png)
-
-*Question: how much did the liquid level rise at frame 24 relative to frame 1? Ground truth: 0.72 cm. The orange line marks the frame-1 liquid level; the bar on the right is 2 cm.*
-
-### Geometry-conditioned video generation
-
-![Video generation](assets/img/video_gen/sample.jpg)
-
-*Input observed frame with corresponding metric depth, instance mask, and other geometric conditions; the target subsequent frame is generated and compared with the actual rendered result of the production process.*
-
-### Multi-step action prediction
-
-![Action prediction](assets/img/action/trajectory.jpg)
-
-*Green shows observed motion derived from per-frame object poses; orange shows the root-node trajectory in the future prediction target. Only the root-trajectory part of the full-body target is drawn; per-joint poses are not plotted.*
-
 ## Availability
 
-The current repository provides the benchmark description, task definitions, and visual examples.
+The current repository provides the benchmark description, task definitions, visual examples, evaluation scripts ([`eval/`](eval/)), and an evaluation results analysis ([`eval/results_analysis.md`](eval/results_analysis.md)).
 
-A 901-question cleaned test sample (`test_data_sample/`, 106 MB) is hosted on Hugging Face: [**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark). Download it with:
+The test sample (`test_data_sample/`, 106 MB) is hosted on Hugging Face: [**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark). Download it with:
 
 ```bash
 hf download --repo-type dataset YimingCAI-cgyear/CG-World-Benchmark --local-dir .

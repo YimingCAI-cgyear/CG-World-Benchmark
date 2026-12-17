@@ -115,6 +115,64 @@ CG-World Benchmark 旨在评估模型能否从影视级画面中恢复、理解�
 
 通过同时评估根轨迹与逐关节姿态，该任务能够从整体移动和局部肢体运动两个层面衡量模型对角色动态状态的预测能力。
 
+## 评测结果（Evaluation results）
+
+12 个视觉语言模型在测试样例上的结果按任务类型组织，任务类型得分为该组题目条目级得分的平均值。自由文本形式的动作/功能回答与流体文本回答由 LLM 评判器（Qwen3-VL-8B-Instruct）按照评测协议评分；确定性指标定义见 `eval/scoring.py`，评判器 prompt 见 `eval/judge.py`，按指标汇总的完整结果由 `eval/summarize_results.py` 生成。本基准不定义单一总分。
+
+| 模型 | 几何理解 | 可供性理解 | 流体理解 |
+| --- | ---: | ---: | ---: |
+| GPT 6.3 Astra | 0.9177 | 0.7757 | 0.7778 |
+| GPT 6.2 Sol | 0.8514 | 0.7448 | 0.8056 |
+| Claude Opus 5.5 | 0.6898 | 0.4967 | 0.6111 |
+| Claude Sonnet 5.5 | 0.7610 | 0.5653 | 0.7222 |
+| Claude Fable 5.2 | 0.4246 | 0.3536 | 0.4444 |
+| Gemini 4 Argon | 0.5037 | 0.2151 | 0.6667 |
+| Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
+| Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
+| Doubao Seed 2.2 Turbo | 0.6772 | 0.2877 | 0.7222 |
+| DeepSeek v4.1 Flash | 0.6601 | 0.3226 | 0.7500 |
+| GLM-5.4 | 0.7680 | 0.6779 | 0.6389 |
+| Qwen3-VL-8B-Instruct | 0.5215 | 0.4214 | 0.5556 |
+
+注：
+- 几何理解、可供性理解与流体理解对应场景理解的三个任务组；按答案类型的详细指标与 LLM 评判结果保存在各评测摘要（`eval/results/`）中。
+- Qwen3-VL-8B-Instruct 与 Doubao Seed 2.1 Pro 输出 0–1000 归一化坐标，评分前转换为像素坐标。Gemini 4 Argon 与 Doubao Seed 2.2 Turbo 在不同条目上混用像素坐标与归一化坐标，评分前逐条目自动转换（≤1000 视为归一化坐标）。Gemini 4 Argon 的定位得分仍然较低，原因是其部分原始包围盒输出偏离目标或顺序不一致。
+- Qwen3-VL-8B-Instruct 同时作为 LLM 评判器，其自身评判结果为自评。
+
+按任务、按答案类型的完整结果、回答分布分析及评测注意事项见[评测结果分析](eval/results_analysis_zh.md)（[English Version](eval/results_analysis.md)）。
+
+## 示例（Examples）
+
+### 场景理解：米制距离
+
+![米制距离](assets/img/spatial/metric_distance.jpg)
+
+*真值：行人 A 与行人 B 的实际空间距离为 1.41 m，由 4D 场景几何计算得到。*
+
+### 场景理解：人物自身朝向
+
+![人物视角](assets/img/spatial/person_view.jpg)
+
+*问题：以最左侧行人的自身朝向为参照，第 4 名行人在其左侧还是右侧？*
+
+### 场景理解：流体物理量
+
+![液面升高](assets/img/fluid/fill_rise.png)
+
+*问题：第 24 帧的液面相较于第 1 帧升高了多少？真值为 0.72 cm。橙色线表示第 1 帧液面位置，右侧标尺长度为 2 cm。*
+
+### 几何条件视频生成
+
+![视频生成](assets/img/video_gen/sample.jpg)
+
+*输入观测帧及对应的米制深度、实例掩码等几何条件，生成目标后续帧，并与制作过程中的实际渲染结果进行比较。*
+
+### 多步动作预测
+
+![动作预测](assets/img/action/trajectory.jpg)
+
+*绿色表示由逐帧物体位姿导出的历史观测运动，橙色表示未来预测目标中的根节点轨迹。图中仅展示全身动作目标的根轨迹部分，未绘制逐关节姿态。*
+
 ## 相关基准（Related Benchmarks）
 
 下表从观测输入、几何状态、动态状态、物理理解及评价机制等方面，对 CG-World 与三个具有代表性的世界模型基准进行比较。
@@ -159,43 +217,11 @@ CG-World 的差异化在于：**将工业级图形制作过程中的显式世界
 
 通过制作记录中的场景几何、相机参数、逐帧物体状态、流体仿真和角色骨骼动画，CG-World 为场景理解、几何条件生成和多步动作预测提供统一的状态级监督与评价依据，使世界模型的评测从视觉结果比较进一步延伸到对真实场景状态及其动态演化的定量验证。
 
-## 示例（Examples）
-
-### 场景理解：米制距离
-
-![米制距离](assets/img/spatial/metric_distance.jpg)
-
-*真值：行人 A 与行人 B 的实际空间距离为 1.41 m，由 4D 场景几何计算得到。*
-
-### 场景理解：人物自身朝向
-
-![人物视角](assets/img/spatial/person_view.jpg)
-
-*问题：以最左侧行人的自身朝向为参照，第 4 名行人在其左侧还是右侧？*
-
-### 场景理解：流体物理量
-
-![液面升高](assets/img/fluid/fill_rise.png)
-
-*问题：第 24 帧的液面相较于第 1 帧升高了多少？真值为 0.72 cm。橙色线表示第 1 帧液面位置，右侧标尺长度为 2 cm。*
-
-### 几何条件视频生成
-
-![视频生成](assets/img/video_gen/sample.jpg)
-
-*输入观测帧及对应的米制深度、实例掩码等几何条件，生成目标后续帧，并与制作过程中的实际渲染结果进行比较。*
-
-### 多步动作预测
-
-![动作预测](assets/img/action/trajectory.jpg)
-
-*绿色表示由逐帧物体位姿导出的历史观测运动，橙色表示未来预测目标中的根节点轨迹。图中仅展示全身动作目标的根轨迹部分，未绘制逐关节姿态。*
-
 ## 可用性（Availability）
 
-当前仓库提供基准介绍、任务定义及可视化示例。
+当前仓库提供基准介绍、任务定义、可视化示例、评测脚本（[`eval/`](eval/)）以及评测结果分析（[`eval/results_analysis_zh.md`](eval/results_analysis_zh.md)）。
 
-包含 901 道题目的清洗后测试样例（`test_data_sample/`，106 MB）托管在 Hugging Face：[**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)。可通过以下命令下载：
+测试样例（`test_data_sample/`，106 MB）托管在 Hugging Face：[**YimingCAI-cgyear/CG-World-Benchmark**](https://huggingface.co/datasets/YimingCAI-cgyear/CG-World-Benchmark)。可通过以下命令下载：
 
 ```bash
 hf download --repo-type dataset YimingCAI-cgyear/CG-World-Benchmark --local-dir .
