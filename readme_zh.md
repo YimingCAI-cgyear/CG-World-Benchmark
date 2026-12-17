@@ -1,5 +1,7 @@
 # CG-World Benchmark
 
+[**📄 论文**](https://arxiv.org/abs/2607.26452) | [**🗂️ 数据集**](https://github.com/YimingCAI-cgyear/CG-World-Dataset) | [**🤖 应用**](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking) | [**English Version**](README.md)
+
 *[CG-World: A Large-Scale World-State Dataset for World Model Research](https://arxiv.org/abs/2607.26452) 的基准部分。*
 
 ## 概述
@@ -213,20 +215,6 @@ CG-World 的差异化在于：**将工业级图形制作过程中的显式世界
   year    = {2026}
 }
 ```
-
-## 贡献者
-
-- [YimingCAI-cgyear](https://github.com/YimingCAI-cgyear)
-- [DevXiaoYan](https://github.com/DevXiaoYan)
-- [lookmedandan](https://github.com/lookmedandan)
-- [lyt1980001730](https://github.com/lyt1980001730)
-- [yuc7508-netizen](https://github.com/yuc7508-netizen)
-- [Echo-723](https://github.com/Echo-723)
-- [fjyu95](https://github.com/fjyu95)
-- [Lsmisl](https://github.com/Lsmisl)
-- [Tulta21](https://github.com/Tulta21)
-- [sandraphillips7122-collab](https://github.com/sandraphillips7122-collab)
-- Codex（OpenAI）
 
 ## 许可证（License）
 

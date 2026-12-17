@@ -1,5 +1,7 @@
 # CG-World Benchmark
 
+[**📄 Paper**](https://arxiv.org/abs/2607.26452) | [**🗂️ Dataset**](https://github.com/YimingCAI-cgyear/CG-World-Dataset) | [**🤖 Application**](https://github.com/YimingCAI-cgyear/CG-World-Bumi-Motion-Tracking) | [**中文版**](readme_zh.md)
+
 *The benchmark part of [CG-World: A Large-Scale World-State Dataset for World Model Research](https://arxiv.org/abs/2607.26452).*
 
 ## Overview
@@ -213,20 +215,6 @@ If you use this benchmark in research or comparisons, please cite the CG-World p
   year    = {2026}
 }
 ```
-
-## Contributors
-
-- [YimingCAI-cgyear](https://github.com/YimingCAI-cgyear)
-- [DevXiaoYan](https://github.com/DevXiaoYan)
-- [lookmedandan](https://github.com/lookmedandan)
-- [lyt1980001730](https://github.com/lyt1980001730)
-- [yuc7508-netizen](https://github.com/yuc7508-netizen)
-- [Echo-723](https://github.com/Echo-723)
-- [fjyu95](https://github.com/fjyu95)
-- [Lsmisl](https://github.com/Lsmisl)
-- [Tulta21](https://github.com/Tulta21)
-- [sandraphillips7122-collab](https://github.com/sandraphillips7122-collab)
-- Codex (OpenAI)
 
 ## License
 
