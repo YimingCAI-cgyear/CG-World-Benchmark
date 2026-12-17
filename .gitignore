@@ -9,3 +9,12 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Local secrets and evaluation outputs
+.env
+.env.local
+eval/.env
+eval/results/
+
+# Local dataset cache (hosted on Hugging Face)
+test_data_sample/
