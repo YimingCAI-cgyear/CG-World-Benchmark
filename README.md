@@ -6,103 +6,125 @@
 
 ## Overview
 
-CG-World comprises three components: **a protocol, a dataset, and a benchmark**. The protocol specifies how world states, observations, actions, and intervention branches are represented and verified. The dataset instantiates this protocol using industrial computer graphics (CG) production projects. The benchmark defines evaluation tasks, data splits, metrics, and reference baselines on a selected subset of the dataset.
+CG-World consists of three components: **a protocol, a dataset, and a benchmark**. The protocol defines how world states, observations, actions, and intervention branches are represented and verified. The dataset instantiates this protocol using industrial computer graphics (CG) production projects. The benchmark builds upon a selected subset of the dataset to establish evaluation tasks, data splits, metrics, and reference baselines.
 
-This repository provides the benchmark component. For details on the protocol and the full dataset, please refer to the paper.
+This repository provides the benchmark component. For details on the protocol and the full dataset, please refer to the [CG-World paper](https://arxiv.org/abs/2607.26452).
 
-CG-World Benchmark evaluates a model's ability to recover, understand, and predict explicit world states from cinematic footage. Its key distinction is that evaluation ground truth is derived from verifiable records of actual production processes—including scene geometry, rendering conditions, per-frame object states, and character skeletal states—rather than from subjective judgments by the evaluated model or external evaluators.
+CG-World Benchmark evaluates a model's ability to **recover, understand, generate, and predict explicit world states** from cinematic footage. Unlike approaches that rely primarily on model-estimated states or subjective judgments, CG-World derives its ground truth from verifiable records of actual CG production processes, including scene geometry, rendering conditions, per-frame object states, fluid simulations, and character skeletal states.
 
 The benchmark covers three task families:
 
-- **Scene Understanding**: evaluating the recovery and interpretation of spatial and physical states from visual observations.
-- **Geometry-conditioned Video Generation**: evaluating whether generated videos adhere to explicit geometric conditions and camera configurations.
-- **Multi-step Action Prediction**: evaluating the prediction of future character motion and full-body dynamic states.
+- **Scene Understanding**: Recovering and interpreting spatial, geometric, functional, and physical states from visual observations.
+- **Geometry-conditioned Video Generation**: Generating subsequent video frames under explicit geometric conditions and camera configurations.
+- **Multi-step Action Prediction**: Predicting future character trajectories and full-body motion from historical observations and optional task instructions.
 
-Together, these tasks assess a model's ability to understand, generate, and predict the evolving state of the physical world.
+Together, these tasks evaluate world models across complementary aspects of world-state understanding, conditional generation, and temporal prediction.
 
 ## Benchmark at a Glance
 
-| Task Family | Evaluation Groups | Evaluation Capability |
+| Task Family | Evaluation Groups | Core Evaluation Capabilities |
 | --- | --- | --- |
-| Scene Understanding | Geometry, Affordance, Fluid | Recovering and interpreting spatial and physical states from visual observations, including geometric relations, scene layout, object and part affordance, metric quantities, dynamic changes, and fluid phenomena |
-| Geometry-conditioned Video Generation | — | Generating subsequent video frames that adhere to explicit geometric conditions and camera configurations |
-| Multi-step Action Prediction | — | Predicting future character motion and full-body dynamic states from observation history and optional task instructions |
+| Scene Understanding | Geometry, Affordance, Fluid | Spatial and geometric reasoning, object and part localization, functional affordance understanding, metric estimation, temporal reasoning, and quantitative fluid understanding |
+| Geometry-conditioned Video Generation | — | Video generation conditioned on metric depth, instance masks, and camera poses |
+| Multi-step Action Prediction | — | Long-horizon prediction of root trajectories and full-body skeletal motion |
 
 ## Task Definitions
 
 ### 1. Scene Understanding
 
-This task family evaluates a model's ability to recover scene geometry, understand spatial and functional relationships between entities, and infer dynamic changes from cinematic footage. Evaluation is organized into three groups corresponding to the benchmark test-set task groups: **Geometry** (`geometry_understanding`), **Affordance** (`affordance_understanding`), and **Fluid** (`fluid_understanding`).
+Scene Understanding evaluates a model's ability to recover scene geometry, interpret spatial and functional relationships between entities, and reason about dynamic physical states from cinematic footage.
 
-#### 1.1 Geometry (`geometry_understanding`)
+The evaluation is organized into three groups: **Geometry**, **Affordance**, and **Fluid**.
+
+#### 1.1 Geometry
 
 **Tasks**
 
 - **Object Localization**: Predict the 2D bounding box or region of a specified entity in an image.
-- **Grounded Localization**: Localize the target entity specified by a referring expression as a bounding box or region.
+- **Grounded Localization**: Localize an entity described by a referring expression as a bounding box or region.
 - **Spatial Relations & Layout**: Identify spatial relationships between entities, such as left/right, near/far, and front/behind.
-- **Egocentric Spatial Relations**: Determine the spatial position of other entities relative to a person's own heading, rather than using image coordinates as the reference frame.
+- **Egocentric Spatial Relations**: Determine the positions of other entities relative to a person's heading, rather than using image coordinates as the reference frame.
 - **Metric Distance**: Estimate the actual spatial distance between entities in meters.
-- **Cross-frame Tracking**: Identify and localize a specified entity across subsequent frames while maintaining instance identity.
+- **Cross-frame Tracking**: Identify and localize a specified entity across consecutive frames while maintaining instance identity.
 - **Future Trajectory Prediction**: Predict an entity's future motion path and spatial positions based on the current scene state.
-- **Instance Counting**: Count the number of instances that match a specified criterion.
-- **Depth Relation**: Determine relative depth relationships between entities.
-- **Visibility Reasoning**: Judge the visibility or occlusion state of an entity.
-- **Temporal Change**: Determine whether and how a scene attribute changes over time.
+- **Instance Counting**: Count the number of instances satisfying a specified criterion.
+- **Depth Relation**: Determine the relative depth ordering of entities.
+- **Visibility Reasoning**: Determine whether an entity is visible or occluded.
+- **Temporal Change**: Identify whether and how a scene attribute changes over time.
 
 **Ground Truth and Evaluation**
 
-Ground truth is derived jointly from the 4D scene state and production camera parameters, using entity world coordinates, per-frame object poses, and calibrated camera intrinsics and extrinsics.
+Ground truth is derived from the 4D scene state and production camera parameters, including entity world coordinates, per-frame object poses, and calibrated camera intrinsics and extrinsics.
 
-Tasks are evaluated according to their answer type: bounding-box localization and tracking use IoU; point-based localization and relations use point-in-mask accuracy; choice and bool questions use exact match (with balanced accuracy additionally reported for binary tasks); numeric questions such as metric distance and instance counting use absolute error within a predefined tolerance; and future trajectory prediction uses displacement error between predicted and ground-truth waypoints.
+Evaluation metrics are selected according to the answer type:
 
-#### 1.2 Affordance (`affordance_understanding`)
+- Bounding-box localization and tracking: IoU.
+- Point-based localization and spatial relations: point-in-mask accuracy.
+- Multiple-choice and Boolean questions: exact match, with balanced accuracy additionally reported for binary tasks.
+- Numerical questions, including metric distance and instance counting: absolute error within predefined tolerance thresholds.
+- Future trajectory prediction: displacement error between predicted and ground-truth waypoints.
+
+#### 1.2 Affordance
 
 **Tasks**
 
 - **Object Localization**: Localize the task-relevant object specified in the prompt.
-- **Part Localization**: Localize a specified object part.
-- **Affordance Grounding**: Given a task description, mark the visible region of the object that should be contacted or used to accomplish the task, and describe the action category.
-- **Functional Part Segmentation**: Identify all operable or functional parts of an object and describe the function of each part.
-- **Spatial Affordance**: Evaluate spatial affordance properties such as the region, direction, or width of an action-relevant spatial route.
+- **Part Localization**: Localize a specified part of an object.
+- **Affordance Grounding**: Given a task description, identify the visible region that should be contacted or operated to accomplish the task, and describe the corresponding action category.
+- **Functional Part Segmentation**: Identify the functional or operable parts of an object and describe their respective functions.
+- **Spatial Affordance**: Identify action-relevant spatial properties, such as the region, direction, or width of a traversable or usable route.
 
 **Ground Truth and Evaluation**
 
-Ground truth is derived from instance- and part-level masks, reference points, bounding boxes, route annotations, and action/function descriptions recorded for each task.
+Ground truth is derived from instance- and part-level masks, reference points, bounding boxes, route annotations, and corresponding action and function descriptions.
 
-Localization and segmentation are evaluated using IoU for boxes and point-in-mask localization F1 for regions; action and function descriptions are evaluated by an LLM judge (scores of 0, 0.5, or 1); choice questions use exact match; and numeric questions such as route width use absolute error within a predefined tolerance.
+Evaluation metrics depend on the output type:
 
-#### 1.3 Fluid (`fluid_understanding`)
+- Bounding-box localization: IoU.
+- Region localization: point-in-mask localization F1.
+- Action and function descriptions: LLM-based evaluation, with scores of 0, 0.5, or 1.
+- Multiple-choice questions: exact match.
+- Numerical questions, such as route-width estimation: absolute error within predefined tolerance thresholds.
 
-This group evaluates a model's quantitative understanding of liquid states and their dynamic changes. It includes three types of questions:
+#### 1.3 Fluid
 
-- **Liquid-column Thickness**: Predict the thickness of a liquid column inside a container, measured in centimeters.
+Fluid evaluates a model's quantitative understanding of liquid states and their temporal changes. It covers three types of questions:
+
+- **Liquid-column Thickness**: Estimate the thickness of a liquid column inside a container, measured in centimeters.
 - **Liquid-level Change**: Calculate the rise or fall in liquid level relative to a specified reference frame.
 - **Visible-stream Event**: Determine whether a visible liquid stream exists between two containers.
 
 **Ground Truth and Evaluation**
 
-Fluid ground truth is derived from audited particle simulations. Numerical tasks must pass four physical admissibility checks to ensure the physical consistency of the simulation results. Visible-stream events are independently reviewed and verified by human reviewers.
+Fluid ground truth is primarily derived from audited particle simulations. Numerical tasks are subject to four physical admissibility checks to verify the physical consistency of the underlying simulation results. Visible-stream events are independently reviewed and verified by human reviewers.
 
-Numerical predictions are evaluated using absolute error in centimeters with a predefined tolerance threshold. Free-form fluid descriptions are evaluated by an LLM judge, visible-stream events use exact match, and balanced accuracy is additionally reported for binary classification tasks.
+Evaluation is based on answer type:
+
+- Numerical predictions: absolute error in centimeters, evaluated against predefined tolerance thresholds.
+- Free-form fluid descriptions: LLM-based evaluation.
+- Visible-stream events: exact match, with balanced accuracy additionally reported for binary classification.
 
 ### 2. Geometry-conditioned Video Generation
 
-This task family evaluates a model's ability to generate subsequent video frames that adhere to specified scene geometry and camera motion, given explicit geometric conditions.
+This task family evaluates a model's ability to generate subsequent video frames that remain consistent with explicit scene geometry and camera motion.
 
 **Input Conditions**
 
-The model receives an observed frame together with three types of geometric conditions. All conditions are obtained directly from production scene-state records rather than estimated by a model from the input image:
+The model receives an observed frame together with three types of geometric conditions. All conditions are obtained directly from production scene-state records rather than estimated by the evaluated model:
 
 - **Metric Depth**: Depth maps rendered directly from scene geometry, preserving real-world scale.
 - **Instance Masks**: Instance-level segmentation masks rasterized from scene entities.
 - **Camera Poses**: Per-frame camera-space transformations obtained from production camera records and calibration data.
 
+**Prediction Target**
+
+The prediction target consists of subsequent rendered frames from the same production shot, paired frame by frame with the observed input and its corresponding geometric conditions.
+
+Because depth maps, instance masks, and camera poses are derived from production records, this task provides explicit geometric conditions independently of the evaluated model's perception. It therefore focuses on the model's ability to generate scene geometry, object motion, and viewpoint changes under fixed conditions, without conflating condition-estimation errors with video-generation quality.
+
 **Ground Truth and Evaluation**
 
-The prediction target consists of subsequent rendered frames from the same production shot, paired frame by frame with the observed input frame and its corresponding geometric conditions.
-
-Because depth maps, instance masks, and camera poses are derived from production records rather than estimated by the evaluated model, this task isolates the model's ability to generate scene geometry, object motion, and viewpoint changes under fixed geometric conditions. This avoids conflating errors in condition estimation with the quality of video generation.
+Ground truth consists of the corresponding production-rendered frames.
 
 Generated videos are evaluated using:
 
@@ -111,7 +133,7 @@ Generated videos are evaluated using:
 
 ### 3. Multi-step Action Prediction
 
-This task family evaluates a model's ability to predict future continuous character motion from historical observations and task instructions. It focuses on long-horizon motion prediction rather than single-frame pose estimation.
+This task family evaluates a model's ability to predict future continuous character motion from historical observations and optional task instructions. Unlike single-frame pose estimation, it focuses on long-horizon motion prediction and the evolution of full-body dynamic states.
 
 **Input**
 
@@ -119,30 +141,32 @@ The model receives a sequence of historical observations, optionally accompanied
 
 **Prediction Target**
 
-Future motion consists of two complementary components:
+Future motion is represented by two complementary components:
 
 - **Root Trajectory**: The continuous trajectory of the character's root node in world coordinates, measured in meters.
 - **Per-joint Pose**: Per-frame poses of the character skeleton, comprising 94 joints, including fine-grained structures such as finger joints.
 
 **Ground Truth and Evaluation**
 
-Ground truth is derived from per-frame skeletal states and root-motion records captured during production. It covers a fixed future prediction horizon rather than a single target frame.
+Ground truth is derived from per-frame skeletal states and root-motion records captured during production. Evaluation covers a fixed future prediction horizon rather than a single target frame.
 
-The evaluation uses three metrics:
+Three complementary metrics are used:
 
 - **MPJPE (Mean Per Joint Position Error)**: Measures the average positional error across predicted and ground-truth joint positions.
-- **Root Displacement Error**: Measures the difference between predicted and ground-truth root displacement.
+- **Root Displacement Error**: Measures the difference between predicted and ground-truth root displacements.
 - **Joint Rotation Error**: Measures the angular difference between predicted and ground-truth joint rotations, in degrees.
 
 By evaluating both root trajectories and per-joint poses, this task captures future character dynamics at both the global-motion and local-articulation levels.
 
 ## Evaluation Results
 
-The following table reports the results of 12 vision-language models on the benchmark test sample. Results are reported separately for the three Scene Understanding evaluation groups defined in Section 1: **Geometry**, **Affordance**, and **Fluid** (corresponding to the test-set groups `geometry_understanding`, `affordance_understanding`, and `fluid_understanding`).
+The following table reports the results of 12 vision-language models on the current benchmark test sample. Results are reported separately for the three Scene Understanding groups: **Geometry**, **Affordance**, and **Fluid**.
 
-Task-type scores are item-level means over the questions in each group. Free-form action/function and fluid-text responses are evaluated by an LLM judge (Qwen3-VL-8B-Instruct) as part of the evaluation protocol. Deterministic metric definitions are provided in `eval/scoring.py`, judge prompts in `eval/judge.py`, and detailed per-metric summaries are generated by `eval/summarize_results.py`.
+Task-type scores are item-level means over the questions in each group. Free-form action/function and fluid-text responses are evaluated using an LLM judge (Qwen3-VL-8B-Instruct) as specified in the evaluation protocol.
 
-No aggregated overall score is defined.
+Deterministic metric implementations are available in `eval/scoring.py`, judge prompts in `eval/judge.py`, and detailed per-metric summaries are generated by `eval/summarize_results.py`.
+
+**No aggregated overall score is defined.** The three group scores are reported independently.
 
 | Model | Geometry | Affordance | Fluid |
 | --- | ---: | ---: | ---: |
@@ -159,13 +183,13 @@ No aggregated overall score is defined.
 | GLM-5.4 | 0.7680 | 0.6779 | 0.6389 |
 | Qwen3-VL-8B-Instruct | 0.5215 | 0.4214 | 0.5556 |
 
-**Key findings:**
+**Key Findings**
 
-- **Top models:** GPT 6.3 Astra leads Geometry (0.9177) and Affordance (0.7757); GPT 6.2 Sol leads Fluid (0.8056) and ranks second on the other two task groups.
-- **Capability gaps:** Models are relatively strong on basic spatial relations, object localization, cross-frame tracking, and visible liquid-flow events, but struggle with future trajectory prediction (best score 0.3860), metric distance estimation (only GPT 6.3 Astra exceeds 0.90, while most models are below 0.50), and liquid-level change.
-- **Answer types:** Binary questions and box localization are the most reliable, while numerical estimation and point-based tasks remain challenging; GPT 6.3 Astra leads again on `number` (0.8431, MAE 0.6916) and `grounding` F1 (0.9023), and GPT 6.2 Sol achieves the highest judged `text` score (0.8636).
+- **Top-performing models**: GPT 6.3 Astra achieves the highest scores in Geometry (0.9177) and Affordance (0.7757). GPT 6.2 Sol leads Fluid (0.8056) and ranks second in the other two groups.
+- **Capability gaps**: Models perform relatively well on basic spatial relations, object localization, cross-frame tracking, and visible liquid-stream detection. However, future trajectory prediction remains challenging (best score: 0.3860), as does metric distance estimation (only GPT 6.3 Astra exceeds 0.90, while most models score below 0.50) and liquid-level change estimation.
+- **Performance by answer type**: Binary questions and bounding-box localization are generally more reliable, whereas numerical estimation and point-based localization remain challenging. GPT 6.3 Astra achieves the highest scores for `number` (0.8431, MAE 0.6916) and `grounding` F1 (0.9023), while GPT 6.2 Sol obtains the highest judged `text` score (0.8636).
 
-For full per-task and per-answer-type results, response-distribution analysis, and detailed evaluation caveats, see [Evaluation Results Analysis](eval/results_analysis.md) ([中文版](eval/results_analysis_zh.md)).
+For detailed per-task and per-answer-type results, response-distribution analysis, and evaluation caveats, see [Evaluation Results Analysis](eval/results_analysis.md) ([中文版](eval/results_analysis_zh.md)).
 
 ## Examples
 
@@ -191,7 +215,7 @@ For full per-task and per-answer-type results, response-distribution analysis, a
 
 ![Video generation](assets/img/video_gen/sample.jpg)
 
-*The input consists of an observed frame and its corresponding metric depth, instance mask, and other geometric conditions. The target is the subsequent frame generated and evaluated against the actual production-rendered result.*
+*The input consists of an observed frame and its corresponding metric depth, instance mask, and other geometric conditions. The target is the subsequent frame, evaluated against the corresponding production-rendered result.*
 
 ### Multi-step Action Prediction
 
@@ -216,7 +240,7 @@ The following table compares CG-World with three representative world-model benc
 | Quantitative fluid physics | △ Physical plausibility judgment | △ Dynamics and motion metrics | △ Physical plausibility evaluation | ✅ Centimeter-level physical quantities |
 | Physical plausibility evaluation | ✅ Model-judged | △ Dynamic consistency evaluation | ✅ Human evaluation with model-assisted scoring | ✅ Simulation admissibility audits and human verification |
 
-**Notes:**
+**Notes**
 
 - ✅ Indicates that the benchmark explicitly includes the corresponding evaluation task, data condition, or evaluation capability.
 - △ Indicates that a related capability is involved, but its implementation or data representation differs from CG-World and does not provide equivalent explicit ground truth.
@@ -226,14 +250,14 @@ The following table compares CG-World with three representative world-model benc
 
 - **Image / video observation**: Visual observations provided as model inputs.
 - **Text prompt / task instruction**: Textual conditions for generation tasks or instructions specifying target behaviors.
-- **Camera parameters / trajectory**: Camera intrinsics and extrinsics, per-frame poses, multi-view geometric relationships, and camera-trajectory control during generation. The specific implementation varies across benchmarks.
+- **Camera parameters / trajectory**: Camera intrinsics and extrinsics, per-frame poses, multi-view geometric relationships, and camera-trajectory control during generation. Implementations vary across benchmarks.
 - **Depth information**: Explicit depth conditions, estimated depth maps, and their temporal consistency. CG-World provides production-derived metric depth ground truth with real-world scale.
 - **3D boxes and object detection**: 3D object localization, detection tasks, and their associated evaluation capabilities.
 - **Object tracking and instance identity**: Cross-frame object association, motion continuity, and instance identity consistency.
 - **3D geometry / reconstruction / occupancy**: Scene meshes, 4D scene reconstruction, 3D occupancy prediction, and geometric consistency evaluation.
 - **Skeleton and full-body motion**: Per-frame skeletal poses, root-node motion, and future full-body motion prediction.
-- **Quantitative fluid physics**: Measurable physical states, including liquid-column thickness, liquid-level changes, and liquid flow. Evaluating whether fluid motion appears plausible is not equivalent to providing quantitative physical ground truth.
-- **Physical plausibility evaluation**: Assessing whether generated scenes or dynamic processes conform to physical laws, potentially through automated models, human evaluation, or simulation-data auditing.
+- **Quantitative fluid physics**: Measurable physical states, including liquid-column thickness, liquid-level changes, and liquid-stream events. Evaluating whether fluid motion appears plausible is not equivalent to providing quantitative physical ground truth.
+- **Physical plausibility evaluation**: Assessing whether generated scenes or dynamic processes conform to physical laws through automated models, human evaluation, or simulation-data auditing.
 
 **CG-World's Core Positioning**
 
@@ -241,7 +265,7 @@ Existing world-model benchmarks evaluate capabilities across multiple dimensions
 
 CG-World takes a different approach: **it transforms explicit world-state records from industrial CG production processes into traceable, verifiable, and reusable evaluation ground truth.**
 
-By leveraging production records of scene geometry, camera parameters, per-frame object states, fluid simulations, and character skeletal animations, CG-World provides unified state-level supervision and evaluation across scene understanding, geometry-conditioned video generation, and multi-step action prediction. This extends world-model evaluation beyond visual-result comparison toward quantitative verification of scene states and their dynamic evolution.
+By leveraging production records of scene geometry, camera parameters, per-frame object states, fluid simulations, and character skeletal animations, CG-World provides unified state-level supervision and evaluation across scene understanding, geometry-conditioned video generation, and multi-step action prediction. This extends world-model evaluation beyond visual-result comparison toward quantitative verification of world states and their dynamic evolution.
 
 ## Availability
 
@@ -261,10 +285,10 @@ After downloading, the `test_data_sample/` directory will be available at the re
 
 The full benchmark release is planned to include:
 
-- Benchmark test items and corresponding ground-truth answers;
-- Audited geometric and physical condition data;
-- Frozen data splits and evaluation sets;
-- Unified model submission specifications and evaluation instructions;
+- Benchmark test items and corresponding ground-truth answers.
+- Audited geometric and physical condition data.
+- Frozen data splits and evaluation sets.
+- Unified model submission specifications and evaluation instructions.
 - A public model leaderboard.
 
 ## Citation
