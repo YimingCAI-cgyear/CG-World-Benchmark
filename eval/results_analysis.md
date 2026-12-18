@@ -59,7 +59,7 @@ The following 12 models were evaluated. Model-specific inference settings and ou
 | GPT 6.2 Sol | Temperature = 0; pixel coordinates |
 | Claude Opus 5.5 | Temperature = 0; pixel coordinates |
 | Claude Sonnet 5.5 | Temperature = 0; pixel coordinates |
-| Claude Fable 5.2 | Temperature = 0; pixel coordinates; some empty binary responses |
+| Claude Fable 5.2 | Temperature = 0; pixel coordinates; rerun with max_tokens=128000 (no empty/truncated responses) |
 | Gemini 4 Argon | Mixed pixel and normalized coordinates; repaired per item using `mixed_auto` |
 | Kimi K3.1 Pro | Thinking enabled; temperature = 1.0 |
 | Doubao Seed 2.1 Pro | Coordinates normalized to 0–1000 and converted to pixels; high reasoning effort |
@@ -78,7 +78,7 @@ The following table reports the mean item-level score for each task group. Each 
 | GPT 6.2 Sol | 0.8514 | 0.7448 | 0.8056 |
 | Claude Opus 5.5 | 0.6898 | 0.4967 | 0.6111 |
 | Claude Sonnet 5.5 | 0.7610 | 0.5653 | 0.7222 |
-| Claude Fable 5.2 | 0.4246 | 0.3536 | 0.4444 |
+| Claude Fable 5.2 | 0.7678 | 0.6744 | 0.7500 |
 | Gemini 4 Argon | 0.5037 | 0.2151 | 0.6667 |
 | Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
 | Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
@@ -105,7 +105,7 @@ The following table breaks down performance by answer type, providing a more det
 | GPT 6.2 Sol | 0.9286 | 0.8871 | 0.9309 | 0.9008 | 0.4510 | 0.6695 | 0.8636 |
 | Claude Opus 5.5 | 0.6250 | 0.7313 | 0.7642 | 0.6385 | 0.3725 | 0.4407 | 0.6364 |
 | Claude Sonnet 5.5 | 0.7857 | 0.7962 | 0.8333 | 0.6927 | 0.4510 | 0.4830 | 0.7273 |
-| Claude Fable 5.2 | 0.5179 | 0.4464 | 0.4878 | 0.4299 | 0.2255 | 0.1723 | 0.3636 |
+| Claude Fable 5.2 | 0.7500 | 0.8257 | 0.8780 | 0.7702 | 0.3725 | 0.4972 | 0.6818 |
 | Gemini 4 Argon | 0.6607 | 0.3897 | 0.7683 | 0.2968 | 0.2451 | 0.1356 | 0.7273 |
 | Kimi K3.1 Pro | 0.8571 | 0.8609 | 0.9228 | 0.8412 | 0.4216 | 0.6497 | 0.7273 |
 | Doubao Seed 2.1 Pro | 0.8571 | 0.8055 | 0.9024 | 0.8633 | 0.1667 | 0.4492 | 0.6364 |
@@ -135,7 +135,7 @@ The results highlight a clear distinction between recognition-oriented tasks and
 | GPT 6.2 Sol | 0.9514 | 1.0000 | 0.8908 | 0.3684 | 0.7949 | 1.0000 | 0.4674 | 0.9248 | 0.9681 | 0.8571 | 1.0000 |
 | Claude Opus 5.5 | 0.7917 | 1.0000 | 0.6264 | 0.1579 | 0.7179 | 1.0000 | 0.3804 | 0.7863 | 0.8511 | 0.6429 | 0.7143 |
 | Claude Sonnet 5.5 | 0.7847 | 1.0000 | 0.7414 | 0.2105 | 0.7692 | 1.0000 | 0.4674 | 0.8390 | 0.9149 | 0.7143 | 1.0000 |
-| Claude Fable 5.2 | 0.4375 | 0.8889 | 0.4023 | 0.0351 | 0.5897 | 1.0000 | 0.2174 | 0.4514 | 0.5000 | 0.5714 | 0.7143 |
+| Claude Fable 5.2 | 0.8611 | 1.0000 | 0.7759 | 0.3333 | 0.7179 | 1.0000 | 0.3696 | 0.8556 | 0.8723 | 0.9286 | 1.0000 |
 | Gemini 4 Argon | 0.4954 | 1.0000 | 0.6322 | 0.0000 | 0.3333 | 0.6667 | 0.2500 | 0.4033 | 0.8298 | 0.6429 | 0.8571 |
 | Kimi K3.1 Pro | 0.9722 | 1.0000 | 0.8563 | 0.3333 | 0.8205 | 0.6667 | 0.4457 | 0.8723 | 0.9681 | 0.9286 | 1.0000 |
 | Doubao Seed 2.1 Pro | 0.8773 | 0.8889 | 0.8563 | 0.0000 | 0.6667 | 1.0000 | 0.1522 | 0.8418 | 0.9043 | 0.8571 | 1.0000 |
@@ -163,7 +163,7 @@ Overall, geometry understanding results indicate that recognizing spatial relati
 | GPT 6.2 Sol | 0.8439 | 0.8667 | 0.9248 | 0.6276 | 0.6708 |
 | Claude Opus 5.5 | 0.5606 | 0.2576 | 0.7863 | 0.2644 | 0.4861 |
 | Claude Sonnet 5.5 | 0.6526 | 0.2412 | 0.8390 | 0.4688 | 0.4969 |
-| Claude Fable 5.2 | 0.4026 | 0.5318 | 0.4514 | 0.2604 | 0.3005 |
+| Claude Fable 5.2 | 0.6728 | 0.5881 | 0.8556 | 0.6138 | 0.6192 |
 | Gemini 4 Argon | 0.3272 | 0.0000 | 0.4033 | 0.1580 | 0.2575 |
 | Kimi K3.1 Pro | 0.8037 | 0.7333 | 0.8723 | 0.6693 | 0.5756 |
 | Doubao Seed 2.1 Pro | 0.8407 | 0.3500 | 0.8418 | 0.5458 | 0.7390 |
@@ -190,7 +190,7 @@ Compared with geometry understanding, affordance understanding introduces additi
 | GPT 6.2 Sol | 0.5000 | 0.5000 | 0.8929 |
 | Claude Opus 5.5 | 0.5000 | 0.5000 | 0.6429 |
 | Claude Sonnet 5.5 | 0.5000 | 0.0000 | 0.8571 |
-| Claude Fable 5.2 | 0.5000 | 0.0000 | 0.5000 |
+| Claude Fable 5.2 | 0.5000 | 0.5000 | 0.8214 |
 | Gemini 4 Argon | 0.5000 | 0.5000 | 0.7143 |
 | Kimi K3.1 Pro | 0.5000 | 0.0000 | 0.8571 |
 | Doubao Seed 2.1 Pro | 0.5000 | 0.0000 | 0.7857 |
@@ -217,7 +217,7 @@ In addition to the primary scores, several secondary metrics provide further ins
 | GPT 6.2 Sol | 0.8718 | 0.8614 | 126.6700 | 1.6140 | 0.9313 | 0.9076 | 0.9153 | 0.7458 |
 | Claude Opus 5.5 | 0.6560 | 0.6902 | 152.3000 | 2.4454 | 0.7250 | 0.6146 | 0.6949 | 0.3898 |
 | Claude Sonnet 5.5 | 0.7017 | 0.7663 | 153.5000 | 2.0170 | 0.7900 | 0.6688 | 0.7458 | 0.4068 |
-| Claude Fable 5.2 | 0.4184 | 0.4103 | 147.4800 | 3.4576 | 0.5028 | 0.4006 | 0.4746 | 0.2373 |
+| Claude Fable 5.2 | 0.7427 | 0.7935 | 142.2700 | 2.1675 | 0.8380 | 0.7598 | 0.7966 | 0.5932 |
 | Gemini 4 Argon | 0.3958 | 0.3478 | 346.7600 | 2.3593 | 0.3992 | 0.2654 | 0.3898 | 0.1525 |
 | Kimi K3.1 Pro | 0.8241 | 0.8370 | 132.2500 | 1.9728 | 0.9002 | 0.8436 | 0.8644 | 0.6271 |
 | Doubao Seed 2.1 Pro | 0.7858 | 0.7745 | 193.2900 | 2.8675 | 0.8861 | 0.8729 | 0.8644 | 0.6949 |
@@ -247,7 +247,7 @@ The LLM judge evaluates 33 free-text items per model, comprising 22 action/funct
 | GPT 6.2 Sol | 0.8485 |
 | Claude Opus 5.5 | 0.7576 |
 | Claude Sonnet 5.5 | 0.7121 |
-| Claude Fable 5.2 | 0.6969 |
+| Claude Fable 5.2 | 0.7879 |
 | Gemini 4 Argon | 0.7121 |
 | Kimi K3.1 Pro | 0.8485 |
 | Doubao Seed 2.1 Pro | 0.8333 |
@@ -260,7 +260,7 @@ The LLM judge evaluates 33 free-text items per model, comprising 22 action/funct
 
 - GPT 6.3 Astra, GPT 6.2 Sol, and Kimi K3.1 Pro achieve the highest judge scores (0.8485).
 - Doubao Seed 2.1 Pro also performs strongly, with a score of 0.8333.
-- GLM-5.4 achieves 0.7879, while DeepSeek v4.1 Flash and Claude Opus 5.5 obtain 0.7424 and 0.7576, respectively.
+- GLM-5.4 and Claude Fable 5.2 achieve 0.7879, while DeepSeek v4.1 Flash and Claude Opus 5.5 obtain 0.7424 and 0.7576, respectively.
 - Qwen3-VL-8B-Instruct receives the lowest score (0.5303).
 
 The judge results provide an additional assessment of semantic correctness and functional reasoning beyond deterministic answer matching. However, these scores should be interpreted in the context of the evaluator configuration. In particular, Qwen3-VL-8B-Instruct is self-evaluated, so its own judge score is not directly comparable to the scores of models evaluated by the same judge.
@@ -282,7 +282,7 @@ The binary evaluation set contains:
 | GPT 6.2 Sol | 24 / 32 / 0 | 0.5714 | 117 / 100 / 0 | 0.5392 |
 | Claude Opus 5.5 | 29 / 27 / 0 | 0.5179 | 111 / 106 / 0 | 0.5115 |
 | Claude Sonnet 5.5 | 24 / 32 / 0 | 0.5714 | 119 / 98 / 0 | 0.5484 |
-| Claude Fable 5.2 | 20 / 21 / 15 | 0.5122 | 73 / 80 / 64 | 0.5229 |
+| Claude Fable 5.2 | 24 / 32 / 0 | 0.5714 | 110 / 107 / 0 | 0.5069 |
 | Gemini 4 Argon | 23 / 33 / 0 | 0.5893 | 102 / 115 / 0 | 0.5300 |
 | Kimi K3.1 Pro | 22 / 34 / 0 | 0.6071 | 118 / 99 / 0 | 0.5438 |
 | Doubao Seed 2.1 Pro | 22 / 34 / 0 | 0.6071 | 122 / 95 / 0 | 0.5622 |
@@ -326,18 +326,17 @@ No comparable overall constant-answer behavior is observed.
 Some models consistently select the majority ground-truth answer on small fixed-option subsets. For example:
 
 - On `同一侧 / 两侧`, several models consistently select `两侧`, achieving 5/5 correct.
-- On `明显增大 / 明显减小`, where the ground-truth distribution is 4:2, Claude Fable 5.2, Claude Opus 5.5, and Doubao Seed 2.2 Turbo consistently select `明显增大`, achieving 4/6 correct.
+- On `明显增大 / 明显减小`, where the ground-truth distribution is 4:2, Claude Opus 5.5 and Doubao Seed 2.2 Turbo consistently select `明显增大` (4/6 correct); the rerun Claude Fable 5.2 selects `明显增大` 4 times and `明显减小` 2 times, achieving 6/6 correct.
 
 These results should be interpreted cautiously because of the small sample sizes.
 
-**Claude Fable 5.2: missing responses**
+**Claude Fable 5.2: rerun resolved earlier missing responses**
 
-Claude Fable 5.2 produces a substantial number of empty responses on binary questions:
+An earlier Claude Fable 5.2 run used max_tokens=512, which was exhausted by thinking output and produced many empty responses (15/56 bool and 64/217 two-option choice items missing). The final results above come from a rerun with max_tokens=128000:
 
-- 15 missing responses among 56 bool questions.
-- 64 missing responses among 217 two-option choice questions.
-
-These missing outputs reduce its effective response coverage and should be distinguished from systematic answer bias.
+- bool questions: 24 True, 32 False, 0 missing (majority share 0.5714).
+- two-option choice questions: 110 first, 107 second, 0 missing (majority share 0.5069).
+- no empty response or length-truncated output remains; the response distribution is balanced and no constant-answer bias is observed.
 
 ## 9. Coordinate Handling Caveats
 
@@ -358,6 +357,6 @@ The evaluation results reveal substantial differences in model performance acros
 - **Affordance reasoning:** GPT 6.3 Astra and GPT 6.2 Sol lead overall. Kimi K3.1 Pro performs particularly well in part localization, while functional part segmentation remains challenging for several models.
 - **Numerical and trajectory reasoning:** Number-based questions, particularly metric-distance estimation, and point-based tasks remain challenging across most models. Future trajectory prediction is another notable weakness in geometry understanding.
 - **Fluid understanding:** Visible liquid-flow event recognition is relatively strong across several models, whereas liquid-level change and fluid-property estimation remain less reliable.
-- **Response consistency:** Qwen3-VL-8B-Instruct exhibits a pronounced negative-response bias on a specific subset of binary questions. Claude Fable 5.2 has substantial missing-response issues that affect its effective evaluation coverage.
+- **Response consistency:** Qwen3-VL-8B-Instruct exhibits a pronounced negative-response bias on a specific subset of binary questions. The earlier Claude Fable 5.2 missing-response issue was resolved by rerunning with max_tokens=128000; its updated scores are reflected in this report.
 
 Taken together, the results suggest that current vision-language models are more reliable on object recognition, basic spatial relations, and visible event understanding than on metric-scale estimation, future motion prediction, and fine-grained functional or spatial reasoning. These remaining challenges provide useful directions for further benchmark development and model capability evaluation.

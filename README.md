@@ -174,7 +174,7 @@ Deterministic metric implementations are available in `eval/scoring.py`, judge p
 | GPT 6.2 Sol | 0.8514 | 0.7448 | 0.8056 |
 | Claude Opus 5.5 | 0.6898 | 0.4967 | 0.6111 |
 | Claude Sonnet 5.5 | 0.7610 | 0.5653 | 0.7222 |
-| Claude Fable 5.2 | 0.4246 | 0.3536 | 0.4444 |
+| Claude Fable 5.2 | 0.7678 | 0.6744 | 0.7500 |
 | Gemini 4 Argon | 0.5037 | 0.2151 | 0.6667 |
 | Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
 | Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
