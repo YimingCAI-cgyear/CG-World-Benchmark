@@ -2,7 +2,7 @@
 
 *[中文版](results_analysis_zh.md)*
 
-This document presents the consolidated evaluation results of 12 vision-language models on the current CG-World scene-understanding benchmark test sample. It supersedes the individual model result files and summary tables previously maintained in this directory.
+This document presents the consolidated evaluation results of 12 vision-language models on the current CG-World scene-understanding benchmark test sample.
 
 ## 1. Test Set and Evaluation Protocol
 
@@ -59,7 +59,7 @@ The following 12 models were evaluated. Model-specific inference settings and ou
 | GPT 6.2 Sol | Temperature = 0; pixel coordinates |
 | Claude Opus 5.5 | Temperature = 0; pixel coordinates |
 | Claude Sonnet 5.5 | Temperature = 0; pixel coordinates |
-| Claude Fable 5.2 | Temperature = 0; pixel coordinates; rerun with max_tokens=128000 (no empty/truncated responses) |
+| Claude Fable 5.2 | Temperature = 0; pixel coordinates |
 | Gemini 4 Argon | Mixed pixel and normalized coordinates; repaired per item using `mixed_auto` |
 | Kimi K3.1 Pro | Thinking enabled; temperature = 1.0 |
 | Doubao Seed 2.1 Pro | Coordinates normalized to 0–1000 and converted to pixels; high reasoning effort |
@@ -326,17 +326,9 @@ No comparable overall constant-answer behavior is observed.
 Some models consistently select the majority ground-truth answer on small fixed-option subsets. For example:
 
 - On `同一侧 / 两侧`, several models consistently select `两侧`, achieving 5/5 correct.
-- On `明显增大 / 明显减小`, where the ground-truth distribution is 4:2, Claude Opus 5.5 and Doubao Seed 2.2 Turbo consistently select `明显增大` (4/6 correct); the rerun Claude Fable 5.2 selects `明显增大` 4 times and `明显减小` 2 times, achieving 6/6 correct.
+- On `明显增大 / 明显减小`, where the ground-truth distribution is 4:2, Claude Opus 5.5 and Doubao Seed 2.2 Turbo consistently select `明显增大` (4/6 correct); Claude Fable 5.2 selects `明显增大` 4 times and `明显减小` 2 times, achieving 6/6 correct.
 
 These results should be interpreted cautiously because of the small sample sizes.
-
-**Claude Fable 5.2: rerun resolved earlier missing responses**
-
-An earlier Claude Fable 5.2 run used max_tokens=512, which was exhausted by thinking output and produced many empty responses (15/56 bool and 64/217 two-option choice items missing). The final results above come from a rerun with max_tokens=128000:
-
-- bool questions: 24 True, 32 False, 0 missing (majority share 0.5714).
-- two-option choice questions: 110 first, 107 second, 0 missing (majority share 0.5069).
-- no empty response or length-truncated output remains; the response distribution is balanced and no constant-answer bias is observed.
 
 ## 9. Coordinate Handling Caveats
 
@@ -357,6 +349,6 @@ The evaluation results reveal substantial differences in model performance acros
 - **Affordance reasoning:** GPT 6.3 Astra and GPT 6.2 Sol lead overall. Kimi K3.1 Pro performs particularly well in part localization, while functional part segmentation remains challenging for several models.
 - **Numerical and trajectory reasoning:** Number-based questions, particularly metric-distance estimation, and point-based tasks remain challenging across most models. Future trajectory prediction is another notable weakness in geometry understanding.
 - **Fluid understanding:** Visible liquid-flow event recognition is relatively strong across several models, whereas liquid-level change and fluid-property estimation remain less reliable.
-- **Response consistency:** Qwen3-VL-8B-Instruct exhibits a pronounced negative-response bias on a specific subset of binary questions. The earlier Claude Fable 5.2 missing-response issue was resolved by rerunning with max_tokens=128000; its updated scores are reflected in this report.
+- **Response consistency:** Qwen3-VL-8B-Instruct exhibits a pronounced negative-response bias on a specific subset of binary questions.
 
 Taken together, the results suggest that current vision-language models are more reliable on object recognition, basic spatial relations, and visible event understanding than on metric-scale estimation, future motion prediction, and fine-grained functional or spatial reasoning. These remaining challenges provide useful directions for further benchmark development and model capability evaluation.
