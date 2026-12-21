@@ -175,19 +175,19 @@ Deterministic metric implementations are available in `eval/scoring.py`, judge p
 | Claude Opus 5.5 | 0.7694 | 0.6354 | 0.6389 |
 | Claude Sonnet 5.5 | 0.7571 | 0.6341 | 0.6944 |
 | Claude Fable 5.2 | 0.7678 | 0.6744 | 0.7500 |
-| Gemini 4 Argon | 0.6454 | 0.4269 | 0.7222 |
-| Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
-| Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
-| Doubao Seed 2.2 Turbo | 0.6772 | 0.2877 | 0.7222 |
+| Gemini 4 Argon | 0.6454 | 0.4369 | 0.7222 |
+| Kimi K3.1 Pro | 0.8217 | 0.6769 | 0.6944 |
+| Doubao Seed 2.1 Pro | 0.7561 | 0.6845 | 0.5833 |
+| Doubao Seed 2.2 Turbo | 0.7592 | 0.4799 | 0.7778 |
 | DeepSeek v4.1 Flash | 0.6981 | 0.4066 | 0.6944 |
-| GLM-5.4 | 0.7680 | 0.6779 | 0.6389 |
-| Qwen3-VL-8B-Instruct | 0.5215 | 0.4214 | 0.5556 |
+| GLM-5.4 | 0.7800 | 0.6696 | 0.6667 |
+| Qwen3-VL-8B-Instruct | 0.5290 | 0.4127 | 0.5556 |
 
 **Key Findings**
 
-- **Top-performing models**: GPT 6.3 Astra achieves the highest scores in Geometry (0.9173) and Fluid (0.7778). GPT 6.2 Sol achieves the highest Affordance score (0.7591), followed by GPT 6.3 Astra (0.7521), and ranks second in Geometry (0.8739).
+- **Top-performing models**: GPT 6.3 Astra achieves the highest score in Geometry (0.9173) and shares the highest Fluid score (0.7778) with Doubao Seed 2.2 Turbo. GPT 6.2 Sol achieves the highest Affordance score (0.7591), followed by GPT 6.3 Astra (0.7521), and ranks second in Geometry (0.8739).
 - **Capability gaps**: Models perform relatively well on basic spatial relations, object localization, cross-frame tracking, and visible liquid-stream detection. However, future trajectory prediction remains challenging (best score: 0.4035), as does metric distance estimation (only GPT 6.3 Astra exceeds 0.90, while most models score below 0.50) and liquid-level change estimation.
-- **Performance by answer type**: Binary questions and bounding-box localization are generally more reliable, whereas numerical estimation and point-based localization remain challenging. GPT 6.3 Astra achieves the highest scores for `number` (0.8529, MAE 0.7235) and judged `text` (0.8182), while GPT 6.2 Sol obtains the highest `grounding` F1 (0.9081).
+- **Performance by answer type**: Binary questions and bounding-box localization are generally more reliable, whereas numerical estimation and point-based localization remain challenging. GPT 6.3 Astra achieves the highest score for `number` (0.8529, MAE 0.7235) and shares the highest judged `text` score (0.8182) with Doubao Seed 2.2 Turbo, while GPT 6.2 Sol obtains the highest `grounding` F1 (0.9081).
 
 For detailed per-task and per-answer-type results, response-distribution analysis, and evaluation caveats, see [Evaluation Results Analysis](eval/results_analysis.md) ([中文版](eval/results_analysis_zh.md)).
 

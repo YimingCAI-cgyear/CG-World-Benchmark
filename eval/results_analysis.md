@@ -79,19 +79,19 @@ The following table reports the mean item-level score for each task group. Each 
 | Claude Opus 5.5 | 0.7694 | 0.6354 | 0.6389 |
 | Claude Sonnet 5.5 | 0.7571 | 0.6341 | 0.6944 |
 | Claude Fable 5.2 | 0.7678 | 0.6744 | 0.7500 |
-| Gemini 4 Argon | 0.6454 | 0.4269 | 0.7222 |
-| Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
-| Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
-| Doubao Seed 2.2 Turbo | 0.6772 | 0.2877 | 0.7222 |
+| Gemini 4 Argon | 0.6454 | 0.4369 | 0.7222 |
+| Kimi K3.1 Pro | 0.8217 | 0.6769 | 0.6944 |
+| Doubao Seed 2.1 Pro | 0.7561 | 0.6845 | 0.5833 |
+| Doubao Seed 2.2 Turbo | 0.7592 | 0.4799 | 0.7778 |
 | DeepSeek v4.1 Flash | 0.6981 | 0.4066 | 0.6944 |
-| GLM-5.4 | 0.7680 | 0.6779 | 0.6389 |
-| Qwen3-VL-8B-Instruct | 0.5215 | 0.4214 | 0.5556 |
+| GLM-5.4 | 0.7800 | 0.6696 | 0.6667 |
+| Qwen3-VL-8B-Instruct | 0.5290 | 0.4127 | 0.5556 |
 
 **Key observations:**
 
-- **Geometry understanding:** GPT 6.3 Astra achieves the highest score (0.9173), followed by GPT 6.2 Sol (0.8739) and Kimi K3.1 Pro (0.8256).
-- **Affordance understanding:** GPT 6.2 Sol leads (0.7591), followed by GPT 6.3 Astra (0.7521) and Kimi K3.1 Pro (0.7130); Doubao Seed 2.1 Pro (0.6960) and GLM-5.4 (0.6779) also demonstrate relatively strong performance.
-- **Fluid understanding:** GPT 6.3 Astra achieves the highest score (0.7778), followed by Claude Fable 5.2 (0.7500); GPT 6.2 Sol, Gemini 4 Argon, Kimi K3.1 Pro, and Doubao Seed 2.2 Turbo are tied at 0.7222.
+- **Geometry understanding:** GPT 6.3 Astra achieves the highest score (0.9173), followed by GPT 6.2 Sol (0.8739) and Kimi K3.1 Pro (0.8217).
+- **Affordance understanding:** GPT 6.2 Sol leads (0.7591), followed by GPT 6.3 Astra (0.7521); Doubao Seed 2.1 Pro (0.6845), Kimi K3.1 Pro (0.6769), Claude Fable 5.2 (0.6744), and GLM-5.4 (0.6696) form a close next tier.
+- **Fluid understanding:** GPT 6.3 Astra and Doubao Seed 2.2 Turbo tie for the highest score (0.7778), followed by Claude Fable 5.2 (0.7500); GPT 6.2 Sol and Gemini 4 Argon are tied at 0.7222.
 
 Performance varies across task groups, indicating that model capabilities are not uniformly distributed across different aspects of scene understanding.
 
@@ -106,22 +106,22 @@ The following table breaks down performance by answer type, providing a more det
 | Claude Opus 5.5 | 0.8036 | 0.7946 | 0.8577 | 0.7493 | 0.4314 | 0.5819 | 0.5909 |
 | Claude Sonnet 5.5 | 0.8393 | 0.8043 | 0.8496 | 0.7358 | 0.4314 | 0.3701 | 0.6818 |
 | Claude Fable 5.2 | 0.7500 | 0.8257 | 0.8780 | 0.7702 | 0.3725 | 0.4972 | 0.6818 |
-| Gemini 4 Argon | 0.9286 | 0.5322 | 0.8699 | 0.6727 | 0.3039 | 0.3475 | 0.7273 |
-| Kimi K3.1 Pro | 0.8571 | 0.8609 | 0.9228 | 0.8412 | 0.4216 | 0.6497 | 0.7273 |
-| Doubao Seed 2.1 Pro | 0.8571 | 0.8055 | 0.9024 | 0.8633 | 0.1667 | 0.4492 | 0.6364 |
-| Doubao Seed 2.2 Turbo | 0.8393 | 0.7289 | 0.7724 | 0.2842 | 0.1863 | 0.4068 | 0.6364 |
+| Gemini 4 Argon | 0.9286 | 0.5322 | 0.8699 | 0.6897 | 0.3039 | 0.3475 | 0.7273 |
+| Kimi K3.1 Pro | 0.8571 | 0.8552 | 0.9228 | 0.8139 | 0.3725 | 0.6836 | 0.6818 |
+| Doubao Seed 2.1 Pro | 0.8571 | 0.8120 | 0.8902 | 0.8268 | 0.2353 | 0.4548 | 0.5000 |
+| Doubao Seed 2.2 Turbo | 0.9643 | 0.7702 | 0.9309 | 0.4971 | 0.2353 | 0.4689 | 0.8182 |
 | DeepSeek v4.1 Flash | 0.7679 | 0.6448 | 0.8618 | 0.5197 | 0.3922 | 0.4972 | 0.6818 |
-| GLM-5.4 | 0.7857 | 0.8420 | 0.8333 | 0.8100 | 0.3529 | 0.5339 | 0.5909 |
-| Qwen3-VL-8B-Instruct | 0.5893 | 0.6131 | 0.5976 | 0.4656 | 0.1667 | 0.0904 | 0.4545 |
+| GLM-5.4 | 0.8393 | 0.8518 | 0.8780 | 0.7959 | 0.2941 | 0.4972 | 0.6364 |
+| Qwen3-VL-8B-Instruct | 0.5893 | 0.6197 | 0.6016 | 0.4509 | 0.1765 | 0.1158 | 0.4545 |
 
 **Key observations:**
 
-- **Binary reasoning (`bool` / `choice`):** GPT 6.3 Astra and GPT 6.2 Sol achieve the strongest results, with scores above 0.92 in both categories.
-- **Bounding-box localization (`box`):** GPT 6.3 Astra leads with an F1 score of 0.8978, followed by GPT 6.2 Sol (0.8899) and Kimi K3.1 Pro (0.8609).
-- **Visual grounding (`grounding`):** GPT 6.2 Sol achieves the highest score (0.9081), followed by GPT 6.3 Astra (0.8792) and Doubao Seed 2.1 Pro (0.8633). Kimi K3.1 Pro also performs strongly.
+- **Binary reasoning (`bool` / `choice`):** GPT 6.3 Astra, GPT 6.2 Sol, and Doubao Seed 2.2 Turbo achieve the strongest results, with scores above 0.92 in both categories.
+- **Bounding-box localization (`box`):** GPT 6.3 Astra leads with an F1 score of 0.8978, followed by GPT 6.2 Sol (0.8899) and Kimi K3.1 Pro (0.8552).
+- **Visual grounding (`grounding`):** GPT 6.2 Sol achieves the highest score (0.9081), followed by GPT 6.3 Astra (0.8792) and Doubao Seed 2.1 Pro (0.8268). Kimi K3.1 Pro (0.8139) and GLM-5.4 (0.7959) also perform relatively strongly.
 - **Numerical reasoning (`number`):** GPT 6.3 Astra performs substantially better than the other models, with a score of 0.8529; GPT 6.2 Sol is second (0.5588). Most models show considerable difficulty with numerical estimation and metric-distance questions.
 - **Point-based reasoning (`points`):** GPT 6.3 Astra, GPT 6.2 Sol, and Kimi K3.1 Pro achieve relatively strong results, although performance remains lower than in binary and box-based tasks.
-- **Free-text fluid responses (`text`):** GPT 6.3 Astra achieves the highest score (0.8182), followed by GPT 6.2 Sol, Gemini 4 Argon, and Kimi K3.1 Pro (each 0.7273).
+- **Free-text fluid responses (`text`):** GPT 6.3 Astra and Doubao Seed 2.2 Turbo achieve the highest score (0.8182), followed by GPT 6.2 Sol and Gemini 4 Argon (each 0.7273).
 
 The results highlight a clear distinction between recognition-oriented tasks and tasks requiring precise spatial localization, numerical estimation, or structured trajectory prediction.
 
@@ -137,21 +137,21 @@ The results highlight a clear distinction between recognition-oriented tasks and
 | Claude Sonnet 5.5 | 0.8403 | 1.0000 | 0.7759 | 0.1754 | 0.7949 | 1.0000 | 0.4457 | 0.8165 | 0.8830 | 0.7143 | 1.0000 |
 | Claude Fable 5.2 | 0.8611 | 1.0000 | 0.7759 | 0.3333 | 0.7179 | 1.0000 | 0.3696 | 0.8556 | 0.8723 | 0.9286 | 1.0000 |
 | Gemini 4 Argon | 0.5625 | 0.8889 | 0.8506 | 0.0000 | 0.4872 | 1.0000 | 0.3043 | 0.6178 | 0.8404 | 0.7143 | 0.8571 |
-| Kimi K3.1 Pro | 0.9722 | 1.0000 | 0.8563 | 0.3333 | 0.8205 | 0.6667 | 0.4457 | 0.8723 | 0.9681 | 0.9286 | 1.0000 |
-| Doubao Seed 2.1 Pro | 0.8773 | 0.8889 | 0.8563 | 0.0000 | 0.6667 | 1.0000 | 0.1522 | 0.8418 | 0.9043 | 0.8571 | 1.0000 |
-| Doubao Seed 2.2 Turbo | 0.8333 | 1.0000 | 0.6667 | 0.0000 | 0.5641 | 1.0000 | 0.1630 | 0.7562 | 0.9043 | 0.7143 | 1.0000 |
+| Kimi K3.1 Pro | 0.9583 | 1.0000 | 0.8678 | 0.3860 | 0.7692 | 0.6667 | 0.3913 | 0.8836 | 0.9681 | 0.8571 | 1.0000 |
+| Doubao Seed 2.1 Pro | 0.8403 | 0.8889 | 0.8506 | 0.0702 | 0.6923 | 1.0000 | 0.2283 | 0.8453 | 0.8936 | 0.8571 | 1.0000 |
+| Doubao Seed 2.2 Turbo | 0.8750 | 1.0000 | 0.9023 | 0.1930 | 0.6667 | 1.0000 | 0.2283 | 0.7761 | 0.9468 | 0.7857 | 1.0000 |
 | DeepSeek v4.1 Flash | 0.8194 | 1.0000 | 0.7529 | 0.1754 | 0.6410 | 1.0000 | 0.4022 | 0.6619 | 0.9255 | 0.7857 | 1.0000 |
-| GLM-5.4 | 0.9097 | 1.0000 | 0.7184 | 0.2632 | 0.7179 | 0.6667 | 0.3696 | 0.8768 | 0.9362 | 0.7857 | 1.0000 |
-| Qwen3-VL-8B-Instruct | 0.1667 | 1.0000 | 0.4713 | 0.0175 | 0.5299 | 1.0000 | 0.1522 | 0.7097 | 0.7128 | 0.5714 | 0.5714 |
+| GLM-5.4 | 0.8889 | 1.0000 | 0.7931 | 0.1228 | 0.7436 | 0.6667 | 0.3043 | 0.8858 | 0.9574 | 0.8571 | 1.0000 |
+| Qwen3-VL-8B-Instruct | 0.2014 | 1.0000 | 0.4713 | 0.0175 | 0.5128 | 1.0000 | 0.1630 | 0.7195 | 0.7181 | 0.5714 | 0.5714 |
 
 **Key observations:**
 
 - **Strong performance in basic geometric reasoning:** Most models achieve high scores in `depth_relation`, `instance_counting`, and `visibility_reasoning`, suggesting relatively strong capabilities in these task settings.
-- **Cross-frame tracking:** Kimi K3.1 Pro and GPT 6.3 Astra achieve the highest scores (0.9722 and 0.9653, respectively), demonstrating strong performance in tracking objects across frames.
-- **Egocentric spatial relations:** GPT 6.3 Astra leads with 0.9368, followed by GPT 6.2 Sol (0.9195), Kimi K3.1 Pro, and Doubao Seed 2.1 Pro (both 0.8563).
-- **Future trajectory prediction:** This is a challenging task for nearly all models. Even the highest score, achieved by GPT 6.3 Astra and GPT 6.2 Sol, is only 0.4035. Several models fail to obtain any correct predictions.
+- **Cross-frame tracking:** GPT 6.3 Astra achieves the highest score (0.9653), followed closely by Kimi K3.1 Pro (0.9583), demonstrating strong performance in tracking objects across frames.
+- **Egocentric spatial relations:** GPT 6.3 Astra leads with 0.9368, followed by GPT 6.2 Sol (0.9195), Doubao Seed 2.2 Turbo (0.9023), Kimi K3.1 Pro (0.8678), and Gemini 4 Argon and Doubao Seed 2.1 Pro (each 0.8506).
+- **Future trajectory prediction:** This is a challenging task for nearly all models. Even the highest score, achieved by GPT 6.3 Astra and GPT 6.2 Sol, is only 0.4035. Gemini 4 Argon obtains no correct predictions.
 - **Metric distance estimation:** GPT 6.3 Astra achieves a notably higher score (0.9239) than the other models. Most alternatives remain below 0.50, indicating substantial limitations in metric-scale spatial estimation.
-- **Spatial relations and layout:** GPT 6.3 Astra, GPT 6.2 Sol, and Kimi K3.1 Pro perform strongly, with scores above 0.95.
+- **Spatial relations and layout:** GPT 6.2 Sol, Kimi K3.1 Pro, GPT 6.3 Astra, and GLM-5.4 perform strongly, with scores above 0.95.
 
 Overall, geometry understanding results indicate that recognizing spatial relationships and tracking visible objects are relatively well-developed capabilities, whereas predicting future motion and estimating metric distances remain challenging.
 
@@ -164,21 +164,21 @@ Overall, geometry understanding results indicate that recognizing spatial relati
 | Claude Opus 5.5 | 0.7478 | 0.4595 | 0.8250 | 0.5425 | 0.4991 |
 | Claude Sonnet 5.5 | 0.6930 | 0.5333 | 0.8165 | 0.5616 | 0.4941 |
 | Claude Fable 5.2 | 0.6728 | 0.5881 | 0.8556 | 0.6138 | 0.6192 |
-| Gemini 4 Argon | 0.7205 | 0.6667 | 0.6178 | 0.2031 | 0.4524 |
-| Kimi K3.1 Pro | 0.8037 | 0.7333 | 0.8723 | 0.6693 | 0.5756 |
-| Doubao Seed 2.1 Pro | 0.8407 | 0.3500 | 0.8418 | 0.5458 | 0.7390 |
-| Doubao Seed 2.2 Turbo | 0.2674 | 0.0000 | 0.7562 | 0.4025 | 0.1456 |
+| Gemini 4 Argon | 0.7761 | 0.6667 | 0.6178 | 0.2031 | 0.4524 |
+| Kimi K3.1 Pro | 0.7434 | 0.5333 | 0.8836 | 0.5995 | 0.5862 |
+| Doubao Seed 2.1 Pro | 0.8831 | 0.2500 | 0.8453 | 0.5660 | 0.6644 |
+| Doubao Seed 2.2 Turbo | 0.5278 | 0.3818 | 0.7761 | 0.5599 | 0.2875 |
 | DeepSeek v4.1 Flash | 0.4537 | 0.5476 | 0.6619 | 0.2410 | 0.4592 |
-| GLM-5.4 | 0.7873 | 0.4167 | 0.8768 | 0.5708 | 0.6003 |
-| Qwen3-VL-8B-Instruct | 0.6620 | 0.4167 | 0.7097 | 0.3427 | 0.3066 |
+| GLM-5.4 | 0.8049 | 0.4500 | 0.8858 | 0.5580 | 0.5713 |
+| Qwen3-VL-8B-Instruct | 0.5954 | 0.4167 | 0.7195 | 0.3427 | 0.3138 |
 
 **Key observations:**
 
-- **Affordance grounding:** GPT 6.2 Sol leads (0.8476), followed by Doubao Seed 2.1 Pro (0.8407) and Kimi K3.1 Pro (0.8037).
-- **Functional part segmentation:** GPT 6.2 Sol achieves the highest score (0.8334), followed by GPT 6.3 Astra (0.8106) and Kimi K3.1 Pro (0.7333). Several models show substantial limitations in identifying functional object parts.
+- **Affordance grounding:** Doubao Seed 2.1 Pro achieves the highest score (0.8831), followed by GPT 6.2 Sol (0.8476) and GLM-5.4 (0.8049).
+- **Functional part segmentation:** GPT 6.2 Sol achieves the highest score (0.8334), followed by GPT 6.3 Astra (0.8106) and Gemini 4 Argon (0.6667). Several models show substantial limitations in identifying functional object parts.
 - **Object localization:** GPT 6.2 Sol and GPT 6.3 Astra achieve the highest scores (0.9248 and 0.9190), indicating strong performance in locating objects relevant to affordance tasks.
-- **Part localization:** Kimi K3.1 Pro achieves the highest score (0.6693), narrowly ahead of GPT 6.3 Astra (0.6604).
-- **Spatial affordance:** Doubao Seed 2.1 Pro leads (0.7390), followed by GPT 6.2 Sol (0.7208) and GPT 6.3 Astra (0.7163).
+- **Part localization:** GPT 6.3 Astra achieves the highest score (0.6604), followed by GPT 6.2 Sol (0.6310) and Claude Fable 5.2 (0.6138).
+- **Spatial affordance:** GPT 6.2 Sol leads (0.7208), followed by GPT 6.3 Astra (0.7163) and Doubao Seed 2.1 Pro (0.6644).
 
 Compared with geometry understanding, affordance understanding introduces additional requirements for identifying functional object parts and inferring possible interactions. Performance is more variable across models, particularly in functional part segmentation and spatial affordance reasoning.
 
@@ -192,17 +192,17 @@ Compared with geometry understanding, affordance understanding introduces additi
 | Claude Sonnet 5.5 | 0.5000 | 0.0000 | 0.8214 |
 | Claude Fable 5.2 | 0.5000 | 0.5000 | 0.8214 |
 | Gemini 4 Argon | 0.5000 | 0.5000 | 0.7857 |
-| Kimi K3.1 Pro | 0.5000 | 0.0000 | 0.8571 |
-| Doubao Seed 2.1 Pro | 0.5000 | 0.0000 | 0.7857 |
-| Doubao Seed 2.2 Turbo | 1.0000 | 0.0000 | 0.7857 |
+| Kimi K3.1 Pro | 0.5000 | 0.0000 | 0.8214 |
+| Doubao Seed 2.1 Pro | 0.5000 | 0.0000 | 0.6786 |
+| Doubao Seed 2.2 Turbo | 0.5000 | 0.5000 | 0.8571 |
 | DeepSeek v4.1 Flash | 0.5000 | 0.0000 | 0.8214 |
-| GLM-5.4 | 0.5000 | 0.0000 | 0.7500 |
+| GLM-5.4 | 0.5000 | 0.0000 | 0.7857 |
 | Qwen3-VL-8B-Instruct | 0.5000 | 0.0000 | 0.6429 |
 
 **Key observations:**
 
-- **Visible liquid flow events:** GPT 6.3 Astra and Kimi K3.1 Pro achieve the highest score (0.8571), followed by Claude Sonnet 5.5, Claude Fable 5.2, and DeepSeek v4.1 Flash (all 0.8214).
-- **Liquid column thickness:** Most models obtain the same score (0.5000), while Doubao Seed 2.2 Turbo achieves 1.0000.
+- **Visible liquid flow events:** GPT 6.3 Astra and Doubao Seed 2.2 Turbo achieve the highest score (0.8571), followed by Claude Sonnet 5.5, Claude Fable 5.2, DeepSeek v4.1 Flash, and Kimi K3.1 Pro (all 0.8214).
+- **Liquid column thickness:** All models obtain the same score (0.5000).
 - **Liquid level change:** Scores are generally low, with only a subset of models achieving 0.5000.
 
 The fluid-understanding results show a distinction between recognizing visible flow events and reasoning about changes in fluid properties over time. The latter remains difficult for most evaluated models.
@@ -218,22 +218,22 @@ In addition to the primary scores, several secondary metrics provide further ins
 | Claude Opus 5.5 | 0.7151 | 0.7609 | 148.3600 | 1.7655 | 0.8409 | 0.7258 | 0.8136 | 0.5424 |
 | Claude Sonnet 5.5 | 0.7084 | 0.7663 | 152.0500 | 2.0356 | 0.8550 | 0.6969 | 0.8475 | 0.4746 |
 | Claude Fable 5.2 | 0.7427 | 0.7935 | 142.2700 | 2.1675 | 0.8380 | 0.7598 | 0.7966 | 0.5932 |
-| Gemini 4 Argon | 0.5493 | 0.5000 | 353.3000 | 2.3573 | 0.7147 | 0.6736 | 0.6949 | 0.5424 |
-| Kimi K3.1 Pro | 0.8241 | 0.8370 | 132.2500 | 1.9728 | 0.9002 | 0.8436 | 0.8644 | 0.6271 |
-| Doubao Seed 2.1 Pro | 0.7858 | 0.7745 | 193.2900 | 2.8675 | 0.8861 | 0.8729 | 0.8644 | 0.6949 |
-| Doubao Seed 2.2 Turbo | 0.6726 | 0.6902 | 213.5400 | 3.2313 | 0.3136 | 0.2743 | 0.3051 | 0.1864 |
+| Gemini 4 Argon | 0.5493 | 0.5000 | 353.3000 | 2.3573 | 0.7316 | 0.6905 | 0.7119 | 0.5593 |
+| Kimi K3.1 Pro | 0.8214 | 0.8342 | 125.2100 | 1.8221 | 0.8663 | 0.8195 | 0.8305 | 0.5932 |
+| Doubao Seed 2.1 Pro | 0.7823 | 0.7826 | 186.4100 | 2.7201 | 0.8550 | 0.8385 | 0.8305 | 0.6271 |
+| Doubao Seed 2.2 Turbo | 0.7017 | 0.7500 | 187.5100 | 2.7823 | 0.5358 | 0.5044 | 0.5085 | 0.4237 |
 | DeepSeek v4.1 Flash | 0.5863 | 0.6005 | 150.7700 | 1.9238 | 0.5989 | 0.4908 | 0.5763 | 0.3390 |
-| GLM-5.4 | 0.7683 | 0.8207 | 155.5100 | 2.1795 | 0.8719 | 0.8048 | 0.8475 | 0.5593 |
-| Qwen3-VL-8B-Instruct | 0.6093 | 0.5543 | 236.4500 | 3.5179 | 0.5264 | 0.4508 | 0.5085 | 0.2881 |
+| GLM-5.4 | 0.7701 | 0.8234 | 174.4100 | 2.4897 | 0.8663 | 0.7838 | 0.8305 | 0.4915 |
+| Qwen3-VL-8B-Instruct | 0.6130 | 0.5679 | 232.9600 | 3.4709 | 0.5433 | 0.4313 | 0.5254 | 0.2542 |
 
 **Key observations:**
 
 - **Bounding-box accuracy:** GPT 6.3 Astra and GPT 6.2 Sol achieve the highest box IoU and exact-match accuracy, consistent with their leading box F1 scores.
-- **Point prediction:** GPT 6.2 Sol achieves the lowest average displacement error (125.98 px), followed by GPT 6.3 Astra (128.32 px) and Kimi K3.1 Pro (132.25 px). These are the same three models at the top as in the point-task score ranking, with GPT 6.2 Sol and GPT 6.3 Astra exchanging the first two positions; ADE measures average positional displacement, whereas point-task scores also depend on item-level success criteria.
+- **Point prediction:** Kimi K3.1 Pro achieves the lowest average displacement error (125.21 px), followed by GPT 6.2 Sol (125.98 px) and GPT 6.3 Astra (128.32 px). The same three models form the top three in point-task score, but in a different order (GPT 6.3 Astra first); ADE measures average positional displacement, whereas point-task scores also depend on item-level success criteria.
 - **Numerical estimation:** GPT 6.3 Astra achieves the lowest number MAE (0.7235), indicating substantially better numerical estimation than the other models.
-- **Grounding:** GPT 6.2 Sol leads in both recall (0.9331) and precision (0.9160); GPT 6.3 Astra is close (recall 0.9313, precision 0.8846), while Kimi K3.1 Pro, Doubao Seed 2.1 Pro, and GLM-5.4 also demonstrate relatively strong grounding performance.
+- **Grounding:** GPT 6.2 Sol leads in both recall (0.9331) and precision (0.9160); GPT 6.3 Astra is close (recall 0.9313, precision 0.8846), while Doubao Seed 2.1 Pro, Kimi K3.1 Pro, and GLM-5.4 also demonstrate relatively strong grounding performance.
 - **All-instance coverage:** GPT 6.3 Astra and GPT 6.2 Sol achieve the highest all-instance hit rate (both 0.9153), suggesting stronger performance in identifying all relevant instances rather than only a subset.
-- **Exact localization:** GPT 6.2 Sol leads (0.7627), followed by GPT 6.3 Astra (0.7288) and Doubao Seed 2.1 Pro (0.6949).
+- **Exact localization:** GPT 6.2 Sol leads (0.7627), followed by GPT 6.3 Astra (0.7288) and Doubao Seed 2.1 Pro (0.6271).
 
 These metrics provide complementary evidence for model performance. In particular, point-task accuracy and average positional displacement measure different aspects of prediction quality and should not be interpreted interchangeably.
 
@@ -249,18 +249,18 @@ The LLM judge evaluates 33 free-text items per model, comprising 22 action/funct
 | Claude Sonnet 5.5 | 0.7576 |
 | Claude Fable 5.2 | 0.7879 |
 | Gemini 4 Argon | 0.7273 |
-| Kimi K3.1 Pro | 0.8485 |
-| Doubao Seed 2.1 Pro | 0.8333 |
-| Doubao Seed 2.2 Turbo | 0.6515 |
+| Kimi K3.1 Pro | 0.7879 |
+| Doubao Seed 2.1 Pro | 0.7424 |
+| Doubao Seed 2.2 Turbo | 0.7727 |
 | DeepSeek v4.1 Flash | 0.8030 |
-| GLM-5.4 | 0.7879 |
+| GLM-5.4 | 0.8030 |
 | Qwen3-VL-8B-Instruct | 0.5303 |
 
 **Key observations:**
 
-- Kimi K3.1 Pro achieves the highest judge score (0.8485), followed by Doubao Seed 2.1 Pro (0.8333) and GPT 6.3 Astra (0.8182).
-- DeepSeek v4.1 Flash achieves 0.8030, followed by GLM-5.4 and Claude Fable 5.2 (0.7879) and GPT 6.2 Sol (0.7727).
-- Claude Sonnet 5.5 achieves 0.7576, Gemini 4 Argon 0.7273, and Claude Opus 5.5 0.6970.
+- GPT 6.3 Astra achieves the highest judge score (0.8182), followed by DeepSeek v4.1 Flash and GLM-5.4 (each 0.8030).
+- Claude Fable 5.2 and Kimi K3.1 Pro achieve 0.7879, followed by GPT 6.2 Sol and Doubao Seed 2.2 Turbo (each 0.7727).
+- Claude Sonnet 5.5 achieves 0.7576, followed by Doubao Seed 2.1 Pro (0.7424), Gemini 4 Argon (0.7273), and Claude Opus 5.5 (0.6970).
 - Qwen3-VL-8B-Instruct receives the lowest score (0.5303).
 
 The judge results provide an additional assessment of semantic correctness and functional reasoning beyond deterministic answer matching. However, these scores should be interpreted in the context of the evaluator configuration. In particular, Qwen3-VL-8B-Instruct is self-evaluated, so its own judge score is not directly comparable to the scores of models evaluated by the same judge.
@@ -284,12 +284,12 @@ The binary evaluation set contains:
 | Claude Sonnet 5.5 | 19 / 37 / 0 | 0.6607 | 115 / 102 / 0 | 0.5300 |
 | Claude Fable 5.2 | 24 / 32 / 0 | 0.5714 | 110 / 107 / 0 | 0.5069 |
 | Gemini 4 Argon | 24 / 32 / 0 | 0.5714 | 114 / 103 / 0 | 0.5253 |
-| Kimi K3.1 Pro | 22 / 34 / 0 | 0.6071 | 118 / 99 / 0 | 0.5438 |
-| Doubao Seed 2.1 Pro | 22 / 34 / 0 | 0.6071 | 122 / 95 / 0 | 0.5622 |
-| Doubao Seed 2.2 Turbo | 21 / 35 / 0 | 0.6250 | 102 / 115 / 0 | 0.5300 |
+| Kimi K3.1 Pro | 22 / 34 / 0 | 0.6071 | 117 / 100 / 0 | 0.5392 |
+| Doubao Seed 2.1 Pro | 20 / 36 / 0 | 0.6429 | 126 / 91 / 0 | 0.5806 |
+| Doubao Seed 2.2 Turbo | 24 / 32 / 0 | 0.5714 | 118 / 99 / 0 | 0.5438 |
 | DeepSeek v4.1 Flash | 23 / 33 / 0 | 0.5893 | 118 / 99 / 0 | 0.5438 |
-| GLM-5.4 | 28 / 28 / 0 | 0.5000 | 105 / 112 / 0 | 0.5161 |
-| Qwen3-VL-8B-Instruct | 5 / 51 / 0 | 0.9107 | 92 / 125 / 0 | 0.5760 |
+| GLM-5.4 | 29 / 27 / 0 | 0.5179 | 113 / 104 / 0 | 0.5207 |
+| Qwen3-VL-8B-Instruct | 5 / 51 / 0 | 0.9107 | 93 / 124 / 0 | 0.5714 |
 
 *Majority share is calculated over non-missing responses.*
 
@@ -316,8 +316,8 @@ On the `同一侧 / 两侧` subset, it consistently selects `两侧`, matching a
 
 The remaining models generally exhibit balanced response distributions:
 
-- Bool majority shares range from approximately 50% to 66%.
-- Binary-choice majority shares range from approximately 51% to 56%.
+- Bool majority shares range from approximately 52% to 66%.
+- Binary-choice majority shares range from approximately 51% to 58%.
 
 No comparable overall constant-answer behavior is observed.
 
@@ -325,8 +325,8 @@ No comparable overall constant-answer behavior is observed.
 
 Some models consistently select the majority ground-truth answer on small fixed-option subsets. For example:
 
-- On `同一侧 / 两侧`, several models consistently select `两侧`, achieving 5/5 correct.
-- On `明显增大 / 明显减小`, where the ground-truth distribution is 4:2, Doubao Seed 2.2 Turbo consistently selects `明显增大` (4/6 correct); Claude Fable 5.2 selects `明显增大` 4 times and `明显减小` 2 times (6/6 correct), and Claude Opus 5.5 selects `明显增大` 5 times and `明显减小` once.
+- On `同一侧 / 两侧`, several models consistently select `两侧`, achieving 5/5 correct; in contrast, Doubao Seed 2.1 Pro consistently selects `同一侧` and scores 0/5.
+- On `明显增大 / 明显减小`, where the ground-truth distribution is 4:2, Doubao Seed 2.2 Turbo, GLM-5.4, and Claude Fable 5.2 each select `明显增大` 4 times and `明显减小` 2 times (6/6 correct); Doubao Seed 2.1 Pro and Claude Opus 5.5 each select `明显增大` 5 times and `明显减小` once.
 
 These results should be interpreted cautiously because of the small sample sizes.
 
@@ -345,11 +345,11 @@ These results should be interpreted cautiously because of the small sample sizes
 
 The evaluation results reveal substantial differences in model performance across geometry, affordance, and fluid understanding, as well as across different answer formats.
 
-- **Overall task-group performance:** GPT 6.3 Astra achieves the highest scores in Geometry (0.9173) and Fluid (0.7778), while GPT 6.2 Sol leads Affordance (0.7591); GPT 6.3 Astra ranks second in Affordance and GPT 6.2 Sol ranks second in Geometry.
+- **Overall task-group performance:** GPT 6.3 Astra achieves the highest Geometry score (0.9173) and shares the highest Fluid score (0.7778) with Doubao Seed 2.2 Turbo, while GPT 6.2 Sol leads Affordance (0.7591); GPT 6.3 Astra ranks second in Affordance and GPT 6.2 Sol ranks second in Geometry.
 - **Localization and grounding:** GPT 6.3 Astra achieves the highest box F1, while GPT 6.2 Sol achieves the highest grounding F1 (with GPT 6.3 Astra second). Kimi K3.1 Pro also demonstrates strong localization capabilities, while Doubao Seed 2.1 Pro and GLM-5.4 show competitive grounding performance.
-- **Affordance reasoning:** GPT 6.3 Astra and GPT 6.2 Sol lead overall. Kimi K3.1 Pro performs particularly well in part localization, while functional part segmentation remains challenging for several models.
+- **Affordance reasoning:** GPT 6.3 Astra and GPT 6.2 Sol lead overall. GPT 6.3 Astra performs particularly well in part localization, while functional part segmentation remains challenging for several models.
 - **Numerical and trajectory reasoning:** Number-based questions, particularly metric-distance estimation, and point-based tasks remain challenging across most models. Future trajectory prediction is another notable weakness in geometry understanding.
 - **Fluid understanding:** Visible liquid-flow event recognition is relatively strong across several models, whereas liquid-level change and fluid-property estimation remain less reliable.
-- **Response consistency:** Qwen3-VL-8B-Instruct exhibits a pronounced negative-response bias on a specific subset of binary questions.
+- **Response consistency:** Qwen3-VL-8B-Instruct exhibits a pronounced negative-response bias on a specific subset of binary questions; Doubao Seed 2.1 Pro consistently chooses `同一侧` on the five-item `同一侧 / 两侧` subset (0/5 correct).
 
 Taken together, the results suggest that current vision-language models are more reliable on object recognition, basic spatial relations, and visible event understanding than on metric-scale estimation, future motion prediction, and fine-grained functional or spatial reasoning. These remaining challenges provide useful directions for further benchmark development and model capability evaluation.

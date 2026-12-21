@@ -175,19 +175,19 @@ Fluid 评估模型对液体状态及其时序变化的定量理解能力，涵�
 | Claude Opus 5.5 | 0.7694 | 0.6354 | 0.6389 |
 | Claude Sonnet 5.5 | 0.7571 | 0.6341 | 0.6944 |
 | Claude Fable 5.2 | 0.7678 | 0.6744 | 0.7500 |
-| Gemini 4 Argon | 0.6454 | 0.4269 | 0.7222 |
-| Kimi K3.1 Pro | 0.8256 | 0.7130 | 0.7222 |
-| Doubao Seed 2.1 Pro | 0.7487 | 0.6960 | 0.6667 |
-| Doubao Seed 2.2 Turbo | 0.6772 | 0.2877 | 0.7222 |
+| Gemini 4 Argon | 0.6454 | 0.4369 | 0.7222 |
+| Kimi K3.1 Pro | 0.8217 | 0.6769 | 0.6944 |
+| Doubao Seed 2.1 Pro | 0.7561 | 0.6845 | 0.5833 |
+| Doubao Seed 2.2 Turbo | 0.7592 | 0.4799 | 0.7778 |
 | DeepSeek v4.1 Flash | 0.6981 | 0.4066 | 0.6944 |
-| GLM-5.4 | 0.7680 | 0.6779 | 0.6389 |
-| Qwen3-VL-8B-Instruct | 0.5215 | 0.4214 | 0.5556 |
+| GLM-5.4 | 0.7800 | 0.6696 | 0.6667 |
+| Qwen3-VL-8B-Instruct | 0.5290 | 0.4127 | 0.5556 |
 
 **主要结论（Key Findings）**
 
-- **领先模型**：GPT 6.3 Astra 在 Geometry（0.9173）和 Fluid（0.7778）上得分最高。GPT 6.2 Sol 在 Affordance（0.7591）上得分最高，GPT 6.3 Astra 次之（0.7521）；GPT 6.2 Sol 在 Geometry（0.8739）上排名第二。
+- **领先模型**：GPT 6.3 Astra 在 Geometry（0.9173）上得分最高，并与 Doubao Seed 2.2 Turbo 并列 Fluid 最高（0.7778）。GPT 6.2 Sol 在 Affordance（0.7591）上得分最高，GPT 6.3 Astra 次之（0.7521）；GPT 6.2 Sol 在 Geometry（0.8739）上排名第二。
 - **能力差距**：模型在基础空间关系、物体定位、跨帧跟踪和可见液流事件检测上表现相对较好。但未来轨迹预测仍具挑战（最高分 0.4035），米制距离估计同样如此（仅 GPT 6.3 Astra 超过 0.90，多数模型低于 0.50），液面变化估计也是如此。
-- **各答案类型的表现**：二值题目与包围盒定位通常更可靠，而数值估计和基于点的定位仍具挑战。GPT 6.3 Astra 在 `number`（0.8529，MAE 0.7235）和 `text` 评判得分（0.8182）上得分最高，GPT 6.2 Sol 获得最高的 `grounding` F1（0.9081）。
+- **各答案类型的表现**：二值题目与包围盒定位通常更可靠，而数值估计和基于点的定位仍具挑战。GPT 6.3 Astra 在 `number`（0.8529，MAE 0.7235）上得分最高，并与 Doubao Seed 2.2 Turbo 并列 `text` 评判最高（0.8182）；GPT 6.2 Sol 获得最高的 `grounding` F1（0.9081）。
 
 按任务与答案类型的详细结果、回答分布分析及评测注意事项见[评测结果分析](eval/results_analysis_zh.md)（[English Version](eval/results_analysis.md)）。
 

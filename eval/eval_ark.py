@@ -21,7 +21,9 @@ with predictions.jsonl, scores.jsonl, summary.json, summary.md, run_meta.json.
 Results are resumable per model (--resume) and scoring can be redone without API calls
 (--score-only). If a model emits 0-1000 normalized coordinates instead of pixels, the
 default --coord-norm auto detects it from high-resolution image items and converts to
-pixels before scoring; override with --coord-norm none or --coord-norm 1000.
+pixels before scoring; override with --coord-norm none, 1000, or mixed_auto.
+Models that mix pixel and 0-1000 coordinates across items (e.g. Doubao Seed 2.2 Turbo)
+should use --coord-norm mixed_auto if automatic detection is disabled.
 For Kimi K3.1 Pro (hybrid reasoning) use --thinking enabled --temperature 1.0 (or
 --thinking disabled --temperature 0.6), never mix modes. For Doubao 2.1 Pro use
 --reasoning-effort high|minimal|... (minimal disables thinking; default upstream high).
@@ -323,9 +325,15 @@ def detect_coord_norm(qs, rows, latest):
 
         stats.update({"median_max": round(pct(0.5), 2),
                       "p90_max": round(pct(0.9), 2),
-                      "max": round(vals[-1], 2)})
+                      "max": round(vals[-1], 2),
+                      "frac_le_1000": round(sum(v <= 1000.0 for v in vals) / len(vals), 3)})
         if len(item_max) >= 10 and pct(0.9) <= 1200 and pct(0.5) <= 1100:
             return "1000", stats
+        # Mixed output: a substantial share of items stay in 0-1000 normalized space
+        # while others exceed 1000 and use pixel coordinates (e.g. Doubao Seed 2.2 Turbo).
+        if (len(item_max) >= 10 and pct(0.9) > 1200 and pct(0.5) <= 1050
+                and stats["frac_le_1000"] >= 0.45):
+            return "mixed_auto", stats
     return "none", stats
 
 
@@ -351,7 +359,7 @@ def evaluate_model(model, qs, base_dir, args, out_root):
         todo = qs
         if args.resume:
             done = {rid for rid, r in latest.items()
-                    if r.get("error") is None and r.get("finish_reason") != "length"}
+                    if r.get("error") is None and r.get("finish_reason") == "stop"}
             todo = [q for q in qs if q["id"] not in done]
         print("[%s] base_url=%s questions=%d todo=%d out=%s" % (
             model, args.base_url, len(qs), len(todo), model_dir), flush=True)
@@ -408,7 +416,7 @@ def evaluate_model(model, qs, base_dir, args, out_root):
         sc, detail = score_item(q, pred, base_dir)
         scored.append({"id": q["id"], "task_group": q["task_group"], "task": q["task"],
                        "subtask": q.get("subtask"), "answer_type": q["answer_type"],
-                       "score": round(sc, 4), "detail": detail})
+                       "score": None if sc is None else round(sc, 4), "detail": detail})
     with open(os.path.join(model_dir, "scores.jsonl"), "w", encoding="utf-8") as f:
         for r in scored:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -464,7 +472,9 @@ def main():
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--score-only", action="store_true")
-    ap.add_argument("--coord-norm", choices=["auto", "none", "1000"], default="auto")
+    ap.add_argument("--coord-norm", choices=["auto", "none", "1000", "mixed_auto"], default="auto",
+                    help="prediction coordinate convention; auto detects pixel, 0-1000 normalized, "
+                         "or mixed output")
     ap.add_argument("--thinking", choices=["auto", "enabled", "disabled"], default="auto",
                     help="explicit thinking mode for hybrid-reasoning models (Kimi K3.1 Pro: "
                          "'enabled' with --temperature 1.0, or 'disabled' with 0.6); "
